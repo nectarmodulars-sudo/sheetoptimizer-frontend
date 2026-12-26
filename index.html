@@ -5,18 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sheet Optimizer: panel cutting layouts for furniture workshops</title>
 <meta name="description" content="Enter your panels and sheets. Get cutting layouts for the panel saw, panel stickers, edge band metres and the material order.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sheetoptimizer.com/">
+<meta property="og:title" content="Sheet Optimizer: cut more panels from every sheet">
+<meta property="og:description" content="Cutting layouts for the panel saw, panel stickers, edge band metres and the material order.">
+<meta property="og:image" content="https://sheetoptimizer.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://sheetoptimizer.com/">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>
   // Signed in already? Open the app. "/?home" always shows this page.
   (function(){try{if(/[?&]home/.test(location.search))return;for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){location.replace('/app.html');return;}}}catch(e){}})();
 </script>
-<script src="js/site-config.js?v=1"></script>
-<script src="js/meta-pixel.js?v=1" defer></script>
+<script src="js/site-config.js?v=4"></script>
+<script src="js/meta-pixel.js?v=4" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,600;112,700;112,800&display=swap" rel="stylesheet">
 <style>
-:root{--plum:#3F0E40;--deep:#2A0A2C;--gold:#ECB22E;--ink:#211a24;--mute:#65586a;--line:#ddd4e0;--bg:#f7f4f8}
+:root{--plum:#0F2742;--deep:#0A1A2E;--gold:#FF8A2B;--ink:#1A1F24;--mute:#58606A;--line:#D4DAE0;--bg:#F2F6FA}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;font:400 17px/1.55 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff}
 h1,h2,h3{margin:0;line-height:1.08;font-stretch:112%;text-wrap:balance}h1{font-size:clamp(36px,5.2vw,64px);font-weight:800;letter-spacing:-.025em}h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.02em}h3{font-size:20px;font-weight:700}
@@ -25,9 +33,9 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
 .b{display:inline-block;padding:14px 22px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--deep);border:0;font-family:inherit;font-size:16px;cursor:pointer}.b:hover{background:#f5c553}.b.o{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}.b.o:hover{background:rgba(127,90,130,.14)}
 :focus-visible{outline:3px solid #36a3d9;outline-offset:3px}
 header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}header .w{height:64px;display:flex;align-items:center;gap:26px}
-.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}.logo img{width:30px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}.logo svg{flex:none}
 nav{display:flex;gap:24px;font-weight:500;font-size:15px}nav a,.in{text-decoration:none;font-size:15px}nav a:hover,.in:hover{color:var(--gold)}header .b{padding:9px 16px;font-size:15px}
-.hero{background:var(--plum);color:#fff;padding:68px 0 0}.hero .top{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 64px;align-items:end}.hero p{color:#e8dcea;font-size:19px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero{background:var(--plum);color:#fff;padding:68px 0 0}.hero .top{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 64px;align-items:end}.hero p{color:#DCE3EA;font-size:19px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .shot{margin-top:48px;border-radius:12px 12px 0 0;overflow:hidden;background:#fff;box-shadow:0 -8px 60px rgba(0,0,0,.35)}.shot img{width:100%}
 section{padding:92px 0}.sub{color:var(--mute);margin-top:12px;max-width:60ch}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:3px solid var(--plum)}.steps li{list-style:none;padding:22px 28px 0 0}.steps{padding-left:0;margin-bottom:0}.steps b{display:block;font-size:20px;margin-bottom:6px}.steps span{color:var(--mute)}
@@ -35,11 +43,11 @@ section{padding:92px 0}.sub{color:var(--mute);margin-top:12px;max-width:60ch}
 .alt{background:var(--bg)}
 .also{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:1px solid var(--line);padding-top:36px}.also b{display:block}.also span{color:var(--mute);font-size:15px}
 .dur{display:inline-flex;border:1.5px solid var(--plum);border-radius:8px;overflow:hidden;margin:28px 0 24px}.dur button{border:0;background:none;padding:10px 20px;font:600 15px Archivo,sans-serif;color:var(--plum);cursor:pointer}.dur button[aria-pressed=true]{background:var(--plum);color:#fff}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}.plan{border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;background:#fff}.plan.hi{border:2px solid var(--gold)}.tag{color:#7a5300;font-weight:700;font-size:14px;float:right}.pr{font-size:42px;font-weight:800;letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums}.per{color:var(--mute);font-size:15px}.plan ul{list-style:none;padding:0;margin:18px 0 24px;flex:1;font-size:15px}.plan li{padding:4px 0 4px 26px;position:relative}.plan li::before{content:"✓";position:absolute;left:2px;color:#1a7a4a;font-weight:800}.plan li.off{color:#75697a}.plan li.off::before{content:"–";color:inherit}.plan .b{text-align:center}.msg{grid-column:1/-1;padding:30px 0;color:var(--mute)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}.plan{border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;background:#fff}.plan.hi{border:2px solid var(--gold)}.tag{color:#7a5300;font-weight:700;font-size:14px;float:right}.pr{font-size:42px;font-weight:800;letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums}.per{color:var(--mute);font-size:15px}.plan ul{list-style:none;padding:0;margin:18px 0 24px;flex:1;font-size:15px}.plan li{padding:4px 0 4px 26px;position:relative}.plan li::before{content:"✓";position:absolute;left:2px;color:#1a7a4a;font-weight:800}.plan li.off{color:#69717A}.plan li.off::before{content:"–";color:inherit}.plan .b{text-align:center}.msg{grid-column:1/-1;padding:30px 0;color:var(--mute)}
 details{border-top:1px solid var(--line);padding:18px 0}details:last-of-type{border-bottom:1px solid var(--line)}summary{font-weight:700;font-size:18px;cursor:pointer}details p{margin-top:8px;color:var(--mute);max-width:70ch}
 .faq{display:grid;grid-template-columns:1fr 2fr;gap:56px}
 .end{background:var(--plum);color:#fff}.end .w{display:flex;gap:28px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-footer{background:var(--deep);color:#cdbfd0;font-size:14px;padding:24px 0}footer .w{display:flex;gap:10px 28px;flex-wrap:wrap}footer span:first-child{margin-right:auto}
+footer{background:var(--deep);color:#BFC7D0;font-size:14px;padding:24px 0}footer .w{display:flex;gap:10px 28px;flex-wrap:wrap}footer span:first-child{margin-right:auto}
 @media(max-width:860px){nav{display:none}.hero{padding-top:44px}.hero .top,.steps,.f,.plans,.faq{grid-template-columns:1fr}.also{grid-template-columns:1fr 1fr}.f{gap:24px;padding:40px 0}.steps li{padding-right:0}section{padding:64px 0}.faq{gap:28px}.shot{margin-top:36px}.w{padding:0 18px}header .w{gap:16px}}
 @media(max-width:430px){.also{grid-template-columns:1fr}.in{display:none}.dur{display:flex}.dur button{flex:1;padding:10px 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -47,7 +55,7 @@ footer{background:var(--deep);color:#cdbfd0;font-size:14px;padding:24px 0}footer
 </head>
 <body>
 <header><div class="w">
-  <a class="logo" href="/?home"><img src="img/icon.svg" alt="" width="30" height="30"><span data-site="name">Sheet Optimizer</span></a>
+  <a class="logo" href="/?home"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 4h33v24H4zM4 32h15v28H4zM23 32h37v12H23zM23 48h22v12H23z" fill="#fff"/><path d="M41 4h19v24H41zM49 48h11v12H49z" fill="#FF8A2B"/></svg><span data-site="name">Sheet Optimizer</span></a>
   <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
   <a class="in" href="/app.html?login=1">Log in</a><a class="b" href="/app.html">Start free</a>
 </div></header>
@@ -57,7 +65,7 @@ footer{background:var(--deep);color:#cdbfd0;font-size:14px;padding:24px 0}footer
   <div class="top"><h1>Cut more panels from every sheet.</h1>
   <div><p>Enter your panels and your sheets. Get a cutting layout your panel saw can follow, with every cut numbered.</p>
   <div class="cta"><a class="b" href="/app.html">Make a layout free</a><a class="b o" href="#pricing">See prices</a></div></div></div>
-  <div class="shot"><img src="img/app.jpg" width="1440" height="810" alt="The optimizer: panels entered on the left, the cutting layout on the right"></div>
+  <div class="shot"><img src="img/app.jpg?v=2" width="1440" height="810" alt="The optimizer: panels entered on the left, the cutting layout on the right"></div>
 </div></div>
 
 <section id="how"><div class="w"><h2>From panel list to saw in three steps</h2>
@@ -67,14 +75,14 @@ footer{background:var(--deep);color:#cdbfd0;font-size:14px;padding:24px 0}footer
 </div></section>
 
 <section id="features" class="alt"><div class="w"><h2>What the workshop gets</h2>
-  <div class="f"><div><h3>Layouts with the cutting order</h3><p>Every cut runs edge to edge, so it works on a panel saw. Red numbers show which cut comes first. The edge band is drawn on each side that needs it.</p></div><figure><img src="img/layout.jpg" width="900" height="600" loading="lazy" alt="Cutting layout with numbered cuts and edge band marks"></figure></div>
-  <div class="f"><div><h3>A sticker for every panel</h3><p>Panel number, size, material, room and customer. Eight standard A4 label sheets, from 6 to 48 stickers a page.</p></div><figure><img src="img/stickers.jpg" width="900" height="600" loading="lazy" alt="Sheet of printed panel stickers"></figure></div>
-  <div class="f"><div><h3>The material order, ready to send</h3><p>Number of sheets for each laminate and metres of edge band, with 10% added for joins and waste.</p></div><figure><img src="img/order.jpg" width="900" height="600" loading="lazy" alt="Laminate purchase order with sheet counts and edge band metres"></figure></div>
+  <div class="f"><div><h3>Layouts with the cutting order</h3><p>Every cut runs edge to edge, so it works on a panel saw. Red numbers show which cut comes first. The edge band is drawn on each side that needs it.</p></div><figure><img src="img/layout.jpg?v=2" width="900" height="600" loading="lazy" alt="Cutting layout with numbered cuts and edge band marks"></figure></div>
+  <div class="f"><div><h3>A sticker for every panel</h3><p>Panel number, size, material, room and customer. Eight standard A4 label sheets, from 6 to 48 stickers a page.</p></div><figure><img src="img/stickers.jpg?v=2" width="900" height="600" loading="lazy" alt="Sheet of printed panel stickers"></figure></div>
+  <div class="f"><div><h3>The material order, ready to send</h3><p>Number of sheets for each laminate and metres of edge band, with 10% added for joins and waste.</p></div><figure><img src="img/order.jpg?v=2" width="900" height="600" loading="lazy" alt="Laminate purchase order with sheet counts and edge band metres"></figure></div>
   <div class="also"><div><b>Cost estimate</b><span>Sheet prices give you the material cost of the job.</span></div><div><b>Saved projects</b><span>Open your cut lists on any computer or phone.</span></div><div><b>Error check</b><span>Review finds wrong sizes before you cut.</span></div><div><b>Your name on the PDF</b><span>Your logo, company and client on each page.</span></div></div>
 </div></section>
 
 <section id="pricing"><div class="w"><h2>Start free. Pay when you need more.</h2>
-  <p class="sub">One payment for the full period. Pay by UPI, card or net banking through Razorpay.</p>
+  <p class="sub">One payment for the full period, with no automatic renewal. Pay by UPI, card or net banking through Razorpay. Plans are <a href="/refund.html">non-refundable</a>, so try it free first.</p>
   <div class="dur" id="dur" role="group" aria-label="Plan length" hidden></div>
   <div class="plans" id="plans" aria-live="polite"><p class="msg">Loading plans…</p></div>
 </div></section>
@@ -86,7 +94,7 @@ footer{background:var(--deep);color:#cdbfd0;font-size:14px;padding:24px 0}footer
 
 <section class="end"><div class="w"><h2>Try it on your next job.</h2><a class="b" href="/app.html">Make a layout free</a></div></section>
 </main>
-<footer><div class="w"><span>© 2026 <span data-site="name">Sheet Optimizer</span></span><a href="/privacy.html">Privacy</a><a data-wa="Hi" target="_blank" rel="noopener">WhatsApp <span data-site="whatsapp"></span></a></div></footer>
+<footer><div class="w"><span>© 2026 <span data-site="name">Sheet Optimizer</span></span><a href="/terms.html">Terms</a><a href="/refund.html">Refunds</a><a href="/shipping.html">Shipping</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a data-wa="Hi" target="_blank" rel="noopener">WhatsApp <span data-site="whatsapp"></span></a></div></footer>
 
 <script>
 (function(){

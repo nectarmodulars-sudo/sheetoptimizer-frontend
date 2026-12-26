@@ -111,9 +111,9 @@ let panelRows=[],stockRows=[],idC=0,csvTarget='panels';
 let profile = JSON.parse(localStorage.getItem('opt_profile')||'{}');
 let projects = JSON.parse(localStorage.getItem(projectsKey())||'[]');
 function getCurrency(){ return profile.currency||'₹'; }
-const COLORS=['#4fffb0','#00d4ff','#ffb830','#ff6b9d','#a78bfa','#34d399','#fb923c','#60a5fa','#f472b6','#fbbf24','#4ade80','#c084fc','#38bdf8','#f87171','#a3e635','#e879f9','#22d3ee','#84cc16','#f97316','#818cf8'];
-const PRINT_FILLS=['#d4f5e9','#cce8f5','#fdf0d0','#fad5e0','#e8e0fa','#d0f0e8','#fde5cc','#d0e6fa','#fad0e8','#fef3c7','#d0fadc','#ede0fa','#ccf0fa','#fad0d0','#edfacc','#fad5f5','#ccfaf5','#e5facc','#fde0cc','#dde0fa'];
-const PRINT_STROKES=['#1a7a4a','#1260a0','#a05c00','#c0004a','#6040b0','#0a6040','#b05010','#1050a0','#900060','#a07800','#1a6030','#7040a0','#006080','#c03030','#506010','#900080','#006060','#407010','#a04010','#404090'];
+const COLORS=['#4fffb0','#00d4ff','#ffb830','#ff6b9d','#a78bfa','#34d399','#fb923c','#60a5fa','#f472b6','#fbbf24','#4ade80','#84BCFC','#38bdf8','#f87171','#a3e635','#79B5F9','#22d3ee','#84cc16','#f97316','#818cf8'];
+const PRINT_FILLS=['#d4f5e9','#cce8f5','#fdf0d0','#fad5e0','#e8e0fa','#d0f0e8','#fde5cc','#d0e6fa','#fad0e8','#fef3c7','#d0fadc','#E0ECFA','#ccf0fa','#fad0d0','#edfacc','#D5E6FA','#ccfaf5','#e5facc','#fde0cc','#dde0fa'];
+const PRINT_STROKES=['#1a7a4a','#1260a0','#a05c00','#c0004a','#6040b0','#0a6040','#b05010','#1050a0','#004390','#a07800','#1a6030','#406DA0','#006080','#c03030','#506010','#004390','#006060','#407010','#a04010','#404090'];
 const DEFAULT_MATS=['Plywood','MDF','Melamine','Chipboard','Solid Wood','OSB','HDF','Acrylic','Aluminium','Other'];
 function uid(){return ++idC}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}

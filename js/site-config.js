@@ -10,7 +10,7 @@ window.SITE = (function () {
     supabaseUrl: 'https://dulkajwmzplrrdbtrwuc.supabase.co',   // new Supabase project -> Settings -> API
     supabaseKey: 'sb_publishable_CxbxmXxOJ-DcUvCSP-kB5Q_OmSFn5sr',   // the publishable (anon) key, not the service key
     whatsapp: '+91 75077 44859',
-    icon: 'data:image/svg+xml;base64,' + btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#ECB22E"/><path d="M9 9h22v22H9zM9 17h22M18 17v14M18 24h13" fill="none" stroke="#2A0A2C" stroke-width="2.6" stroke-linejoin="round"/></svg>')
+    icon: 'data:image/svg+xml;base64,' + btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M4 4h33v24H4zM4 32h15v28H4zM23 32h37v12H23zM23 48h22v12H23z" fill="#0F2742"/><path d="M41 4h19v24H41zM49 48h11v12H49z" fill="#FF8A2B"/></svg>')
   };
 })();
 // Puts the name, domain and WhatsApp link into the page: data-site="name", data-wa="message"

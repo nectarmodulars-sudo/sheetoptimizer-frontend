@@ -535,18 +535,18 @@ function doExportOrderPDF(){
       body{font-family:Arial,sans-serif;font-size:13px;color:#1D1C1D;max-width:700px;margin:24px auto;padding:0 16px}
       h1{font-size:22px;font-weight:900;margin:0 0 2px;color:#1D1C1D}
       table{width:100%;border-collapse:collapse;margin-top:16px}
-      th{background:#3F0E40;color:#fff;text-align:left;padding:10px 14px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      th{background:#0F2742;color:#fff;text-align:left;padding:10px 14px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}
       .no-print{display:flex;gap:8px;margin-top:20px}
       @media print{.no-print{display:none}} .no-screen{display:none} @media print{.no-screen{display:block!important}}
       button{padding:8px 18px;border:none;border-radius:5px;cursor:pointer;font-weight:700;font-size:13px}
       .doc-brand{display:flex;align-items:center;gap:8px;margin-bottom:4px}
-      .doc-brand-logo{background:#ECB22E;border-radius:5px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
-      .doc-brand-name{font-size:13px;font-weight:900;color:#3F0E40}
+      .doc-brand-logo{background:#FF8A2B;border-radius:5px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+      .doc-brand-name{font-size:13px;font-weight:900;color:#0F2742}
       .doc-footer{margin-top:32px;padding-top:10px;border-top:1px solid #eee;font-size:10px;color:#aaa;text-align:center}
       @media print{.doc-footer{position:fixed;bottom:6mm;left:0;right:0;text-align:center}}
     </style>
   </head><body>
-    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #3F0E40">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #0F2742">
       <div>
         <div class="doc-brand">
           <div class="doc-brand-logo">✂</div>
@@ -586,9 +586,9 @@ function doExportOrderPDF(){
       <tbody>${ebRows}</tbody>
     </table>
     <p style="font-size:10px;color:#888;margin-top:6px">+10% added for joins and waste</p>`:''}
-    <div class="doc-footer" style="display:flex;align-items:center;justify-content:center;gap:8px"><img src="${SITE.icon}" style="width:18px;height:18px;border-radius:3px"> <strong style="color:#3F0E40">${esc(SITE.name)}</strong> &nbsp;·&nbsp; ${esc(SITE.domain)} &nbsp;·&nbsp; Cut smarter. Waste less.</div>
+    <div class="doc-footer" style="display:flex;align-items:center;justify-content:center;gap:8px"><img src="${SITE.icon}" style="width:18px;height:18px;border-radius:3px"> <strong style="color:#0F2742">${esc(SITE.name)}</strong> &nbsp;·&nbsp; ${esc(SITE.domain)} &nbsp;·&nbsp; Cut smarter. Waste less.</div>
     <div class="no-print">
-      <button onclick="window.print()" style="background:#3F0E40;color:#fff">🖨 Print / Save PDF</button>
+      <button onclick="window.print()" style="background:#0F2742;color:#fff">🖨 Print / Save PDF</button>
       <button onclick="window.close()" style="background:#f1f1f1;color:#333">Close</button>
     </div>
   </body></html>`);
@@ -611,13 +611,13 @@ function doExportOrderExcel(){
   let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office">
   <head><meta charset="UTF-8">
   <style>
-    th{background:#3F0E40;color:white;padding:8px 12px;font-size:12px}
+    th{background:#0F2742;color:white;padding:8px 12px;font-size:12px}
     td{padding:7px 12px;border:1px solid #ddd}
     .total{font-weight:900;background:#f0f5ff}
     .eb-th{background:#1a7a4a;color:white;padding:8px 12px;font-size:12px}
     .eb-order{font-weight:900;color:#007A5A}
   </style></head><body>
-  <p style="font-family:Arial;font-size:16px;font-weight:900;color:#3F0E40;margin-bottom:2px">✂ ${esc(SITE.name)} — Laminate Purchase Order</p>
+  <p style="font-family:Arial;font-size:16px;font-weight:900;color:#0F2742;margin-bottom:2px">✂ ${esc(SITE.name)} — Laminate Purchase Order</p>
   <p style="font-family:Arial;font-size:10px;color:#aaa">${esc(SITE.domain)} &nbsp;·&nbsp; Generated: ${date}</p>
   ${bizName?`<p style="font-family:Arial;color:#555">Company: <strong>${esc(bizName)}</strong></p>`:''}
   ${clientName?`<p style="font-family:Arial;color:#555">Customer: <strong>${esc(clientName)}</strong></p>`:''}

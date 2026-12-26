@@ -167,7 +167,7 @@ function renderResults(sheets,unfitted,scale){
     <div class="cost-title">💰 Cost Estimation</div>
     <div class="cost-main">${cur}XX,XXX</div>
   </div>
-  <div class="no-print" style="text-align:center;margin:-10px 0 12px;font-size:12px">⭐ <a href="#" onclick="showUpgrade('Cost Estimation');return false" style="color:#ECB22E;text-decoration:none;font-weight:700">Upgrade to Pro</a> to view cost</div>`}
+  <div class="no-print" style="text-align:center;margin:-10px 0 12px;font-size:12px">⭐ <a href="#" onclick="showUpgrade('Cost Estimation');return false" style="color:#FF8A2B;text-decoration:none;font-weight:700">Upgrade to Pro</a> to view cost</div>`}
   `:''}
   <div class="mat-summary no-print">
     <div class="mat-summary-title">
@@ -186,7 +186,7 @@ function renderResults(sheets,unfitted,scale){
       </table>
     </div>
   </div>
-  ${!isPro()?'<div class="no-print" style="text-align:center;margin:-8px 0 12px;font-size:12px">⭐ <a href="#" onclick="showUpgrade(\'Material Summary\');return false" style="color:#ECB22E;text-decoration:none;font-weight:700">Upgrade to Pro</a> to view details</div>':''}`;
+  ${!isPro()?'<div class="no-print" style="text-align:center;margin:-8px 0 12px;font-size:12px">⭐ <a href="#" onclick="showUpgrade(\'Material Summary\');return false" style="color:#FF8A2B;text-decoration:none;font-weight:700">Upgrade to Pro</a> to view details</div>':''}`;
   if(unfitted.length)html+=`<div class="unfitted-box"><div class="unfitted-title">⚠ ${unfitted.length} piece(s) could not be placed</div>${unfitted.some(p=>p.reason==='stock_short')?`<div class="unfitted-item" style="font-weight:600">Not enough stock sheets — raise Qty in Stock Sheets, or leave it blank for unlimited.</div>`:''}${unfitted.map(p=>`<div class="unfitted-item">${esc(p.label)} — ${_dimP(p.l,p.w)} ${_uSuffix()} · ${esc(p.material)}${p.reason==='stock_short'?' · stock short':''}</div>`).join('')}</div>`;
 
   let si=0;
@@ -241,12 +241,12 @@ function renderResults(sheets,unfitted,scale){
       const plBaseSr = plGlobalIdx >= 0 ? plGlobalIdx + 1 : p.piece.colorIdx + 1;
       const srDisplay = p.piece.instance > 1 ? (plBaseSr+'-'+p.piece.instance) : (''+plBaseSr);
       const remark = plMatch ? (plMatch.remark || plMatch.label || '') : (p.piece.label || '');
-      const bg = ri%2===0 ? '#fff' : '#f9f4f9';
+      const bg = ri%2===0 ? '#fff' : '#F4F6F9';
       const cellStyle = `padding:3px 5px;border-bottom:1px solid #eee;vertical-align:top`;
       var _pld = (typeof EBandDeduct !== 'undefined') ? EBandDeduct.labelSize(plMatch, p.pw, p.ph) : { w:p.pw, h:p.ph };
       let plw=_pld.w, plh=_pld.h;
       return '<tr style="background:'+bg+'">'
-        + '<td style="'+cellStyle+';border-right:1px solid #ddd;font-weight:700;color:#3F0E40;font-family:monospace;white-space:nowrap">#'+srDisplay+'</td>'
+        + '<td style="'+cellStyle+';border-right:1px solid #ddd;font-weight:700;color:#0F2742;font-family:monospace;white-space:nowrap">#'+srDisplay+'</td>'
         + '<td style="'+cellStyle+';border-right:1px solid #ddd;font-family:monospace;white-space:nowrap;font-size:7.5pt">'+_dimP(plw,plh)+'</td>'
         + '<td style="'+cellStyle+';word-break:break-word;white-space:normal;font-size:7.5pt;line-height:1.4">'+(remark?esc(remark):'')+'</td>'
         + '</tr>';
@@ -270,18 +270,18 @@ function renderResults(sheets,unfitted,scale){
       </div>
       <div class="sheet-layout-wrap">
         <div class="sheet-svg-wrap">${buildSVG(s,scale)}</div>
-        <div class="sheet-panel-list no-screen" style="flex:1;min-width:0;border:1.5px solid #3F0E40;border-radius:4px;overflow:hidden">
-          <div style="background:#3F0E40;color:#fff;font-size:8pt;font-weight:700;padding:4px 8px;letter-spacing:.5px;text-transform:uppercase">Panels — ${esc(s.material)}</div>
+        <div class="sheet-panel-list no-screen" style="flex:1;min-width:0;border:1.5px solid #0F2742;border-radius:4px;overflow:hidden">
+          <div style="background:#0F2742;color:#fff;font-size:8pt;font-weight:700;padding:4px 8px;letter-spacing:.5px;text-transform:uppercase">Panels — ${esc(s.material)}</div>
           <table style="border-collapse:collapse;width:100%;font-size:8pt;color:#111;table-layout:fixed">
             <colgroup>
               <col style="width:18%">
               <col style="width:34%">
               <col style="width:48%">
             </colgroup>
-            <thead><tr style="background:#f0e8f0">
-              <th style="padding:3px 5px;text-align:left;font-size:7pt;color:#3F0E40;font-weight:700;border-bottom:1px solid #ccc;border-right:1px solid #ddd;white-space:nowrap">#</th>
-              <th style="padding:3px 5px;text-align:left;font-size:7pt;color:#3F0E40;font-weight:700;border-bottom:1px solid #ccc;border-right:1px solid #ddd;white-space:nowrap">${_dordR()==='hw'?'H × W':'W × H'} mm</th>
-              <th style="padding:3px 5px;text-align:left;font-size:7pt;color:#3F0E40;font-weight:700;border-bottom:1px solid #ccc;">Remark</th>
+            <thead><tr style="background:#E8ECF0">
+              <th style="padding:3px 5px;text-align:left;font-size:7pt;color:#0F2742;font-weight:700;border-bottom:1px solid #ccc;border-right:1px solid #ddd;white-space:nowrap">#</th>
+              <th style="padding:3px 5px;text-align:left;font-size:7pt;color:#0F2742;font-weight:700;border-bottom:1px solid #ccc;border-right:1px solid #ddd;white-space:nowrap">${_dordR()==='hw'?'H × W':'W × H'} mm</th>
+              <th style="padding:3px 5px;text-align:left;font-size:7pt;color:#0F2742;font-weight:700;border-bottom:1px solid #ccc;">Remark</th>
             </tr></thead>
             <tbody>${panelListRows}</tbody>
           </table>
@@ -292,7 +292,7 @@ function renderResults(sheets,unfitted,scale){
         <div class="cuts-title">Cut List</div>
         <table class="cuts-table"><thead><tr><th>Sr.No</th><th>Size (mm)</th><th>Material</th><th>Remark</th></tr></thead><tbody>${cutRows}</tbody></table>
       </div>
-      <div class="sheet-pg-num" style="display:flex;align-items:center;justify-content:space-between;font-family:Arial,sans-serif;font-size:7pt;color:#555;padding-top:4pt;border-top:1.5pt solid #ECB22E;margin-top:4pt"><span style="display:flex;align-items:center;gap:4pt"><img src="${SITE.icon}" style="width:14pt;height:14pt;border-radius:3pt"> <strong style="color:#3F0E40">${esc(SITE.name)}</strong> &nbsp;·&nbsp; ${esc(SITE.domain)}</span><span>Sheet ${si} of ${sheets.length} &nbsp;·&nbsp; ${esc(s.material)} &nbsp;·&nbsp; ${_dim(s.L,s.W)} ${_uSuffix()}</span></div>
+      <div class="sheet-pg-num" style="display:flex;align-items:center;justify-content:space-between;font-family:Arial,sans-serif;font-size:7pt;color:#555;padding-top:4pt;border-top:1.5pt solid #FF8A2B;margin-top:4pt"><span style="display:flex;align-items:center;gap:4pt"><img src="${SITE.icon}" style="width:14pt;height:14pt;border-radius:3pt"> <strong style="color:#0F2742">${esc(SITE.name)}</strong> &nbsp;·&nbsp; ${esc(SITE.domain)}</span><span>Sheet ${si} of ${sheets.length} &nbsp;·&nbsp; ${esc(s.material)} &nbsp;·&nbsp; ${_dim(s.L,s.W)} ${_uSuffix()}</span></div>
     </div>`;
   }
   el.innerHTML=html;

@@ -238,11 +238,11 @@ function exportExcel(){
   if(!_lastSheets.length){alert('Run optimizer first');return;}
   const cur=getCurrency();
   const docFooter=`<p style="font-family:Arial;font-size:10px;color:#888;margin-top:16px;border-top:1px solid #eee;padding-top:8px">
-    <strong style="color:#3F0E40">✂ ${esc(SITE.name)}</strong> &nbsp;·&nbsp; ${esc(SITE.domain)} &nbsp;·&nbsp; Generated: ${new Date().toLocaleDateString('en-IN')}
+    <strong style="color:#0F2742">✂ ${esc(SITE.name)}</strong> &nbsp;·&nbsp; ${esc(SITE.domain)} &nbsp;·&nbsp; Generated: ${new Date().toLocaleDateString('en-IN')}
   </p>`;
   let html=`<html xmlns:o="urn:schemas-microsoft-com:office:office"><head><meta charset="UTF-8">
-  <style>th{background:#3F0E40;color:white;padding:6px 10px}td{padding:5px 10px;border:1px solid #ddd}</style></head><body>
-  <p style="font-family:Arial;font-size:18px;font-weight:900;color:#3F0E40;margin-bottom:4px">✂ ${esc(SITE.name)} — Cut Plan</p>
+  <style>th{background:#0F2742;color:white;padding:6px 10px}td{padding:5px 10px;border:1px solid #ddd}</style></head><body>
+  <p style="font-family:Arial;font-size:18px;font-weight:900;color:#0F2742;margin-bottom:4px">✂ ${esc(SITE.name)} — Cut Plan</p>
   <p style="font-family:Arial;font-size:11px;color:#888">${esc(SITE.domain)} &nbsp;·&nbsp; Generated: ${new Date().toLocaleDateString('en-IN')}</p>`;
   // Summary
   html+=`<h3>Summary</h3><table border="1"><tr><th>Material</th><th>Sheets</th><th>Pieces</th><th>Waste %</th><th>Cost (${cur})</th></tr>`;

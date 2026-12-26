@@ -5,23 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sheet Optimizer</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/app.css?v=1">
+<link rel="icon" href="img/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css?v=4">
 <!-- SheetJS loaded on demand for Excel import -->
 <!-- Supabase JS — for Google login -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <!-- Razorpay Checkout -->
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script src="js/site-config.js?v=1"></script>
-<script src="js/meta-pixel.js?v=1"></script>
+<script src="js/site-config.js?v=4"></script>
+<script src="js/meta-pixel.js?v=4"></script>
 </head>
 <body>
 <header>
   <div class="logo">
     <div class="logo-icon">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D1C1D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="2" width="20" height="20" rx="2"/><path d="M2 9h20M9 9v13"/>
-      </svg>
+      <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 4h33v24H4zM4 32h15v28H4zM23 32h37v12H23zM23 48h22v12H23z" fill="#fff"/><path d="M41 4h19v24H41zM49 48h11v12H49z" fill="#FF8A2B"/></svg>
     </div>
     <span style="color:#fff" data-site="name">Sheet Optimizer</span>
   </div>
@@ -44,12 +42,12 @@
     </button>
     <div id="hdr-user" style="display:none;align-items:center;gap:6px;padding:0 10px;height:28px;color:rgba(255,255,255,.9);font-size:11px;background:rgba(255,255,255,.08);border-radius:4px">
       <span id="hdr-user-email" style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">user@example.com</span>
-      <span id="hdr-user-plan" style="background:rgba(236,178,46,.2);color:#ECB22E;padding:1px 6px;border-radius:3px;font-size:9px;font-weight:900;letter-spacing:.5px">FREE</span>
+      <span id="hdr-user-plan" style="background:rgba(255,138,43,.2);color:#FF8A2B;padding:1px 6px;border-radius:3px;font-size:9px;font-weight:900;letter-spacing:.5px">FREE</span>
     </div>
     <button class="hdr-btn" onclick="signOut()" id="hdr-signout-btn" style="display:none;padding:0 8px" title="Sign out">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
     </button>
-    <button id="hdr-upgrade-btn" onclick="showUpgrade()" style="display:none;background:linear-gradient(135deg,#ECB22E,#D6A128);color:#1D1C1D;border:none;border-radius:5px;padding:6px 14px;font-weight:900;font-size:12px;cursor:pointer;font-family:var(--sans);letter-spacing:.3px;box-shadow:0 2px 6px rgba(236,178,46,.4);transition:all .15s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform=''">
+    <button id="hdr-upgrade-btn" onclick="showUpgrade()" style="display:none;background:linear-gradient(135deg,#FF8A2B,#E87414);color:#1D1C1D;border:none;border-radius:5px;padding:6px 14px;font-weight:900;font-size:12px;cursor:pointer;font-family:var(--sans);letter-spacing:.3px;box-shadow:0 2px 6px rgba(255,138,43,.4);transition:all .15s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform=''">
       ⭐ UPGRADE
     </button>
     <button id="mob-menu-btn" onclick="toggleMobNav()" title="Menu" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:5px;padding:5px 9px;font-size:15px;cursor:pointer">☰</button>
@@ -78,13 +76,13 @@
   <div class="sticky-toolbar">
   <!-- Top action bar: RUN + SAVE -->
   <div style="display:grid;grid-template-columns:2fr 1fr 2fr;gap:0;border-bottom:1px solid rgba(255,255,255,.1)">
-    <button onclick="calculate()" style="background:#ECB22E;color:#1D1C1D;border:none;border-right:1px solid rgba(0,0,0,.15);padding:10px 6px;font-weight:900;font-size:13px;cursor:pointer;font-family:var(--sans);letter-spacing:.3px;transition:background .15s" onmouseover="this.style.background='#D6A128'" onmouseout="this.style.background='#ECB22E'">
+    <button onclick="calculate()" style="background:#FF8A2B;color:#1D1C1D;border:none;border-right:1px solid rgba(0,0,0,.15);padding:10px 6px;font-weight:900;font-size:13px;cursor:pointer;font-family:var(--sans);letter-spacing:.3px;transition:background .15s" onmouseover="this.style.background='#E87414'" onmouseout="this.style.background='#FF8A2B'">
       RUN
     </button>
     <button onclick="openReview()" style="background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);border:none;border-right:1px solid rgba(255,255,255,.08);padding:10px 4px;font-weight:900;font-size:11px;cursor:pointer;font-family:var(--sans);letter-spacing:.5px;transition:background .15s" onmouseover="this.style.background='rgba(255,255,255,.18)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">
       REVIEW
     </button>
-    <button onclick="openSaveProject()" style="background:#ECB22E;color:#1D1C1D;border:none;padding:10px 6px;font-weight:900;font-size:13px;cursor:pointer;font-family:var(--sans);letter-spacing:.3px;transition:background .15s" onmouseover="this.style.background='#D6A128'" onmouseout="this.style.background='#ECB22E'">
+    <button onclick="openSaveProject()" style="background:#FF8A2B;color:#1D1C1D;border:none;padding:10px 6px;font-weight:900;font-size:13px;cursor:pointer;font-family:var(--sans);letter-spacing:.3px;transition:background .15s" onmouseover="this.style.background='#E87414'" onmouseout="this.style.background='#FF8A2B'">
       SAVE PROJECT
     </button>
   </div>
@@ -188,7 +186,7 @@
     <div class="toggle-row">
       <div><div class="tl">Size format</div>
         <div class="ts-sub">Show sizes as W×H or H×W</div></div>
-      <button onclick="toggleOptDimOrder()" title="Swap size display: W×H / H×W (display only)" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#ECB22E;border-radius:5px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer"><span id="opt-dimord-val">W×H</span></button>
+      <button onclick="toggleOptDimOrder()" title="Swap size display: W×H / H×W (display only)" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#FF8A2B;border-radius:5px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer"><span id="opt-dimord-val">W×H</span></button>
     </div>
   </div>
 
@@ -701,33 +699,33 @@
   </div>
 </div>
 
-<script src="js/eband.js?v=1"></script>
-<script src="js/eband-deduct.js?v=1"></script>
-<script src="js/app-auth.js?v=1"></script>
-<script src="js/welcome-form.js?v=1"></script>
-<script src="js/app-data.js?v=1"></script>
-<script src="js/app-premium.js?v=1"></script>
-<script src="js/app-features.js?v=1"></script>
-<script src="js/app-engine.js?v=1"></script>
-<script src="js/app-projects-sync.js?v=1"></script>
-<script src="js/app-render.js?v=3"></script>
-<script src="js/app-print.js?v=1"></script>
-<script src="js/app-review.js?v=1"></script>
-<script src="js/app-extras.js?v=1"></script>
-<script src="js/units.js?v=1"></script>
-<script src="js/faq.js?v=1"></script>
-<script src="js/app-entry.js?v=1"></script>
+<script src="js/eband.js?v=4"></script>
+<script src="js/eband-deduct.js?v=4"></script>
+<script src="js/app-auth.js?v=4"></script>
+<script src="js/welcome-form.js?v=4"></script>
+<script src="js/app-data.js?v=4"></script>
+<script src="js/app-premium.js?v=4"></script>
+<script src="js/app-features.js?v=4"></script>
+<script src="js/app-engine.js?v=4"></script>
+<script src="js/app-projects-sync.js?v=4"></script>
+<script src="js/app-render.js?v=4"></script>
+<script src="js/app-print.js?v=4"></script>
+<script src="js/app-review.js?v=4"></script>
+<script src="js/app-extras.js?v=4"></script>
+<script src="js/units.js?v=4"></script>
+<script src="js/faq.js?v=4"></script>
+<script src="js/app-entry.js?v=4"></script>
 <!-- Pricing / Upgrade Modal -->
 <div class="upgrade-overlay" id="pricing-modal" style="display:none" onclick="if(event.target===this)closePricing()">
   <div class="upgrade-box pm-box">
     <button class="pm-x" onclick="closePricing()" aria-label="Close">✕</button>
     <div class="pm-kicker">PRICING</div>
     <div class="pm-title">Less than the cost of one wasted sheet</div>
-    <div class="pm-sub" id="pricing-sub">Pick what you need. Cancel anytime.</div>
+    <div class="pm-sub" id="pricing-sub">One payment for the full period. No automatic renewal.</div>
     <div id="pricing-duration-toggle" class="pm-dur"></div>
     <div id="pricing-tiers" class="pm-cards"></div>
     <div id="pricing-note" style="display:none"></div>
-    <div class="pm-foot">Secure payment by Razorpay — UPI, cards, net banking. Need a different duration? <a data-wa="Hi, I need a different plan duration" target="_blank" rel="noopener">WhatsApp us</a>.</div>
+    <div class="pm-foot">Secure payment by Razorpay — UPI, cards, net banking. Need a different duration? <a data-wa="Hi, I need a different plan duration" target="_blank" rel="noopener">WhatsApp us</a>.<br>Plans are non-refundable. <a href="/terms.html" target="_blank">Terms</a> · <a href="/refund.html" target="_blank">Refund policy</a></div>
     <div class="upgrade-skip" onclick="closePricing()">Maybe later</div>
   </div>
 </div>
@@ -769,9 +767,11 @@
 <!-- Site Footer -->
 <footer class="no-print" style="background:var(--sl-topbar-bg);color:rgba(255,255,255,.45);text-align:center;padding:12px 16px;font-size:11px;font-family:var(--sans)">
   © 2026 <span data-site="name">Sheet Optimizer</span> &nbsp;·&nbsp;
-  <a href="/privacy.html" style="color:rgba(255,255,255,.55);text-decoration:none" onmouseover="this.style.color='#ECB22E'" onmouseout="this.style.color='rgba(255,255,255,.55)'">Privacy Policy</a>
+  <a href="/terms.html" style="color:rgba(255,255,255,.55);text-decoration:none">Terms</a>
+  <span style="margin:0 6px">·</span>
+  <a href="/privacy.html" style="color:rgba(255,255,255,.55);text-decoration:none" onmouseover="this.style.color='#FF8A2B'" onmouseout="this.style.color='rgba(255,255,255,.55)'">Privacy Policy</a>
   &nbsp;·&nbsp;
-  <a data-wa="Hi" target="_blank" rel="noopener" style="color:rgba(255,255,255,.55);text-decoration:none" onmouseover="this.style.color='#ECB22E'" onmouseout="this.style.color='rgba(255,255,255,.55)'">Contact</a>
+  <a data-wa="Hi" target="_blank" rel="noopener" style="color:rgba(255,255,255,.55);text-decoration:none" onmouseover="this.style.color='#FF8A2B'" onmouseout="this.style.color='rgba(255,255,255,.55)'">Contact</a>
 </footer>
 
 </body>

@@ -172,7 +172,7 @@ function _riShow(on, auto){
   const st=document.createElement('style');
   st.textContent='table.input-table .pc-ri{display:none}table.input-table.show-ri .pc-ri{display:table-cell}'+
     'table.input-table.show-ri th.pc-ri,table.input-table.show-ri td.pc-ri{min-width:84px}'+
-    '.sidebar-table-wrap:has(table.show-ri){overflow-x:auto}#ri-toggle[aria-pressed="true"]{border-color:var(--sl-accent,#ECB22E);color:var(--sl-accent,#ECB22E)}';
+    '.sidebar-table-wrap:has(table.show-ri){overflow-x:auto}#ri-toggle[aria-pressed="true"]{border-color:var(--sl-accent,#FF8A2B);color:var(--sl-accent,#FF8A2B)}';
   document.head.appendChild(st);
   const go=()=>_riShow(_riOn(), true);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();

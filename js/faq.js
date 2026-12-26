@@ -35,7 +35,7 @@
         html +=
           '<div class="faq-item" style="border:1px solid var(--sl-border2,#3A3D42);border-radius:8px;margin-bottom:6px;overflow:hidden">' +
             '<button class="faq-q" onclick="faqToggleItem(this)" style="width:100%;text-align:left;background:var(--sl-bg2,#14161A);color:var(--sl-text,#e7ecf1);border:none;padding:11px 14px;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;display:flex;justify-content:space-between;gap:10px">' +
-              '<span>' + esc(f.question) + '</span><span class="faq-caret" style="color:var(--sl-yellow,#ECB22E);flex:0 0 auto">+</span>' +
+              '<span>' + esc(f.question) + '</span><span class="faq-caret" style="color:var(--sl-yellow,#FF8A2B);flex:0 0 auto">+</span>' +
             '</button>' +
             '<div class="faq-a" style="display:none;padding:12px 14px;color:var(--sl-text,#cfd6dd);white-space:pre-wrap;border-top:1px solid var(--sl-border2,#3A3D42)">' + esc(f.answer) + '</div>' +
           '</div>';

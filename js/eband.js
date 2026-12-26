@@ -113,42 +113,42 @@ const EBand = (function () {
     wrap.id = 'eband-modal';
     wrap.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-start;justify-content:center;padding:30px;overflow:auto;z-index:9999';
     wrap.innerHTML = `
-      <div style="background:var(--sl-bg2,#3b1f3f);color:var(--text,#f3e9f5);border:1px solid var(--sl-line,#5e3565);border-radius:10px;padding:20px;width:560px;max-width:100%;font-family:system-ui,sans-serif">
+      <div style="background:var(--sl-bg2,#1F2E3F);color:var(--text,#E9EFF5);border:1px solid var(--sl-line,#354B65);border-radius:10px;padding:20px;width:560px;max-width:100%;font-family:system-ui,sans-serif">
         <div style="font-size:16px;font-weight:700;margin:0 0 14px">Edge Banding Setup</div>
-        <div id="eb-upgrade-banner" style="display:none;background:#ECB22E;color:#3a2400;padding:8px 12px;border-radius:6px;font-size:12px;margin-bottom:10px">⭐ Free preview: edge band effect shown on Sheet 1 only. <b>Upgrade to Pro</b> for all sheets.</div>
+        <div id="eb-upgrade-banner" style="display:none;background:#FF8A2B;color:#3a2400;padding:8px 12px;border-radius:6px;font-size:12px;margin-bottom:10px">⭐ Free preview: edge band effect shown on Sheet 1 only. <b>Upgrade to Pro</b> for all sheets.</div>
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px">
           <input type="checkbox" id="eb-deduct" checked style="width:18px;height:18px;accent-color:#2e9e4e">
           Deduct edge band thickness from cut size before optimizing
         </label>
-        <div style="font-size:11px;color:var(--text2,#c9a7d0);margin:4px 0 0">L+R subtracted from W, T+B from H. Piece is cut smaller; final size + band = original.</div>
-        <div style="height:1px;background:var(--sl-line,#5e3565);margin:14px 0"></div>
+        <div style="font-size:11px;color:var(--text2,#A7BAD0);margin:4px 0 0">L+R subtracted from W, T+B from H. Piece is cut smaller; final size + band = original.</div>
+        <div style="height:1px;background:var(--sl-line,#354B65);margin:14px 0"></div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <span style="font-size:13px;color:var(--text2,#c9a7d0);min-width:140px">Default thickness (mm)</span>
+          <span style="font-size:13px;color:var(--text2,#A7BAD0);min-width:140px">Default thickness (mm)</span>
           ${['L','R','T','B'].map(k=>`
             <span style="display:flex;flex-direction:column;align-items:center;gap:2px">
-              <span style="font-size:10px;color:var(--text2,#c9a7d0)">${k}</span>
-              <input id="eb-def-${k}" value="${k==='B'?'0':'2'}" style="width:48px;text-align:center;padding:3px;border:1px solid var(--sl-line,#5e3565);border-radius:4px;background:var(--sl-input,#2e1832);color:#f3e9f5">
+              <span style="font-size:10px;color:var(--text2,#A7BAD0)">${k}</span>
+              <input id="eb-def-${k}" value="${k==='B'?'0':'2'}" style="width:48px;text-align:center;padding:3px;border:1px solid var(--sl-line,#354B65);border-radius:4px;background:var(--sl-input,#182432);color:#E9EFF5">
             </span>`).join('')}
-          <button id="eb-fill" style="padding:5px 10px;border:1px solid var(--sl-line,#5e3565);border-radius:5px;background:var(--sl-bg2,#4a2850);color:inherit;cursor:pointer">Auto-fill all ↓</button>
+          <button id="eb-fill" style="padding:5px 10px;border:1px solid var(--sl-line,#354B65);border-radius:5px;background:var(--sl-bg2,#283B50);color:inherit;cursor:pointer">Auto-fill all ↓</button>
         </div>
-        <div style="font-size:11px;color:var(--text2,#c9a7d0);margin:6px 0 0">Editing a default fills every panel below. You can still override any panel.</div>
-        <div style="height:1px;background:var(--sl-line,#5e3565);margin:14px 0"></div>
-        <div style="max-height:300px;overflow:auto;border:1px solid var(--sl-line,#5e3565);border-radius:6px">
+        <div style="font-size:11px;color:var(--text2,#A7BAD0);margin:6px 0 0">Editing a default fills every panel below. You can still override any panel.</div>
+        <div style="height:1px;background:var(--sl-line,#354B65);margin:14px 0"></div>
+        <div style="max-height:300px;overflow:auto;border:1px solid var(--sl-line,#354B65);border-radius:6px">
           <table style="width:100%;border-collapse:collapse;font-size:13px">
-            <thead><tr style="position:sticky;top:0;background:var(--sl-bg2,#4a2850)">
-              <th style="padding:5px 8px;text-align:left;color:var(--text2,#c9a7d0);font-size:11px">#</th>
-              <th style="padding:5px 8px;text-align:left;color:var(--text2,#c9a7d0);font-size:11px">W</th>
-              <th style="padding:5px 8px;text-align:left;color:var(--text2,#c9a7d0);font-size:11px">H</th>
-              <th style="padding:5px 8px;color:var(--text2,#c9a7d0);font-size:11px">L</th>
-              <th style="padding:5px 8px;color:var(--text2,#c9a7d0);font-size:11px">R</th>
-              <th style="padding:5px 8px;color:var(--text2,#c9a7d0);font-size:11px">T</th>
-              <th style="padding:5px 8px;color:var(--text2,#c9a7d0);font-size:11px">B</th>
+            <thead><tr style="position:sticky;top:0;background:var(--sl-bg2,#283B50)">
+              <th style="padding:5px 8px;text-align:left;color:var(--text2,#A7BAD0);font-size:11px">#</th>
+              <th style="padding:5px 8px;text-align:left;color:var(--text2,#A7BAD0);font-size:11px">W</th>
+              <th style="padding:5px 8px;text-align:left;color:var(--text2,#A7BAD0);font-size:11px">H</th>
+              <th style="padding:5px 8px;color:var(--text2,#A7BAD0);font-size:11px">L</th>
+              <th style="padding:5px 8px;color:var(--text2,#A7BAD0);font-size:11px">R</th>
+              <th style="padding:5px 8px;color:var(--text2,#A7BAD0);font-size:11px">T</th>
+              <th style="padding:5px 8px;color:var(--text2,#A7BAD0);font-size:11px">B</th>
             </tr></thead>
             <tbody id="eb-body"></tbody>
           </table>
         </div>
         <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
-          <button id="eb-cancel" style="padding:7px 14px;border:1px solid var(--sl-line,#5e3565);border-radius:6px;background:transparent;color:inherit;cursor:pointer">Cancel</button>
+          <button id="eb-cancel" style="padding:7px 14px;border:1px solid var(--sl-line,#354B65);border-radius:6px;background:transparent;color:inherit;cursor:pointer">Cancel</button>
           <button id="eb-save" style="padding:7px 14px;border:0;border-radius:6px;background:var(--sl-yellow,#f5b301);color:#3a2400;font-weight:700;cursor:pointer">Save</button>
         </div>
       </div>`;
@@ -176,9 +176,9 @@ const EBand = (function () {
     const panels = getPanels();
     document.getElementById('eb-body').innerHTML = panels.map((p,i)=>{
       const b = band(p);
-      const cell = (edge,v)=>`<td style="padding:3px 6px;text-align:center"><input id="eb-${edge}-${i}" value="${v}" style="width:50px;text-align:center;padding:3px;border:1px solid var(--sl-line,#5e3565);border-radius:4px;background:var(--sl-input,#2e1832);color:#f3e9f5"></td>`;
+      const cell = (edge,v)=>`<td style="padding:3px 6px;text-align:center"><input id="eb-${edge}-${i}" value="${v}" style="width:50px;text-align:center;padding:3px;border:1px solid var(--sl-line,#354B65);border-radius:4px;background:var(--sl-input,#182432);color:#E9EFF5"></td>`;
       return `<tr>
-        <td style="padding:3px 8px;color:var(--text2,#c9a7d0)">${i+1}</td>
+        <td style="padding:3px 8px;color:var(--text2,#A7BAD0)">${i+1}</td>
         <td style="padding:3px 8px">${p.l ?? ''}</td>
         <td style="padding:3px 8px">${p.w ?? ''}</td>
         ${cell('l',b.l)}${cell('r',b.r)}${cell('t',b.t)}${cell('b',b.b)}

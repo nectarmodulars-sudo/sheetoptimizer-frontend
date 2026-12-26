@@ -175,7 +175,7 @@ async function openPricing(featureName=''){
   // Login is only required at Buy (see startPayment).
   const sub = document.getElementById('pricing-sub');
   if(featureName && sub) sub.textContent = `"${featureName}" is a Pro feature. Choose a plan to unlock it.`;
-  else if(sub) sub.textContent = 'Pick what you need. Cancel anytime.';
+  else if(sub) sub.textContent = 'One payment for the full period. No automatic renewal.';
   document.getElementById('pricing-modal').style.display = 'flex';
   await loadPricing();
 }
@@ -303,7 +303,7 @@ async function startPayment(){
       name:        SITE.name,
       description: (tierObj?.name || 'Pro') + ' — ' + (_selectedMonths===12?'1 Year':_selectedMonths+' Months'),
       prefill:     { email: CURRENT_USER.email || '' },
-      theme:       { color: '#3F0E40' },
+      theme:       { color: '#0F2742' },
       handler: async function(response){
         await verifyPayment(response, order.orderId, order);
       },

@@ -41,7 +41,7 @@
         '<label style="' + LB + '">Where did you hear about us?</label><select id="ecw-src" style="' + IN + '"><option value="">— choose —</option>' + SOURCES.map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select>' +
         '<input id="ecw-other" maxlength="80" placeholder="Tell us where" style="' + IN + ';margin-top:6px;display:none">' +
         '<div id="ecw-err" style="color:#E01E5A;font-size:12.5px;min-height:16px;margin-top:8px"></div>' +
-        '<button id="ecw-go" style="width:100%;margin-top:6px;padding:11px;border:0;border-radius:8px;background:#ECB22E;color:#1a1a1a;font-weight:800;font-size:14px;cursor:pointer">Continue</button>' +
+        '<button id="ecw-go" style="width:100%;margin-top:6px;padding:11px;border:0;border-radius:8px;background:#FF8A2B;color:#1a1a1a;font-weight:800;font-size:14px;cursor:pointer">Continue</button>' +
         '<div style="text-align:center;margin-top:10px"><a href="#" id="ecw-skip" style="color:#9A9DA2;font-size:12.5px">Skip for now</a></div>' +
         '<div style="font-size:11px;color:#6B6F75;margin-top:10px">We\'ll contact you on WhatsApp about ' + esc(SITE.name) + '. You can opt out anytime.</div>' +
       '</div>';
