@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet Optimizer: panel cutting layouts for furniture workshops</title>
+<meta name="description" content="Enter your panels and sheets. Get cutting layouts for the panel saw, panel stickers, edge band metres and the material order.">
+<link rel="canonical" href="https://sheetoptimizer.com/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<script>
+  // Signed in already? Open the app. "/?home" always shows this page.
+  (function(){try{if(/[?&]home/.test(location.search))return;for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){location.replace('/app.html');return;}}}catch(e){}})();
+</script>
+<script src="js/site-config.js?v=1"></script>
+<script src="js/meta-pixel.js?v=1" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,600;112,700;112,800&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#3F0E40;--deep:#2A0A2C;--gold:#ECB22E;--ink:#211a24;--mute:#65586a;--line:#ddd4e0;--bg:#f7f4f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font:400 17px/1.55 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{margin:0;line-height:1.08;font-stretch:112%;text-wrap:balance}h1{font-size:clamp(36px,5.2vw,64px);font-weight:800;letter-spacing:-.025em}h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.02em}h3{font-size:20px;font-weight:700}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
+.w{max-width:1200px;margin:auto;padding:0 24px}
+.b{display:inline-block;padding:14px 22px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--deep);border:0;font-family:inherit;font-size:16px;cursor:pointer}.b:hover{background:#f5c553}.b.o{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}.b.o:hover{background:rgba(127,90,130,.14)}
+:focus-visible{outline:3px solid #36a3d9;outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}header .w{height:64px;display:flex;align-items:center;gap:26px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}.logo img{width:30px}
+nav{display:flex;gap:24px;font-weight:500;font-size:15px}nav a,.in{text-decoration:none;font-size:15px}nav a:hover,.in:hover{color:var(--gold)}header .b{padding:9px 16px;font-size:15px}
+.hero{background:var(--plum);color:#fff;padding:68px 0 0}.hero .top{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 64px;align-items:end}.hero p{color:#e8dcea;font-size:19px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.shot{margin-top:48px;border-radius:12px 12px 0 0;overflow:hidden;background:#fff;box-shadow:0 -8px 60px rgba(0,0,0,.35)}.shot img{width:100%}
+section{padding:92px 0}.sub{color:var(--mute);margin-top:12px;max-width:60ch}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:3px solid var(--plum)}.steps li{list-style:none;padding:22px 28px 0 0}.steps{padding-left:0;margin-bottom:0}.steps b{display:block;font-size:20px;margin-bottom:6px}.steps span{color:var(--mute)}
+.f{display:grid;grid-template-columns:1fr 1.35fr;gap:56px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}.f:first-of-type{margin-top:44px}.f p{margin-top:12px;color:var(--mute)}.f figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.alt{background:var(--bg)}
+.also{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:1px solid var(--line);padding-top:36px}.also b{display:block}.also span{color:var(--mute);font-size:15px}
+.dur{display:inline-flex;border:1.5px solid var(--plum);border-radius:8px;overflow:hidden;margin:28px 0 24px}.dur button{border:0;background:none;padding:10px 20px;font:600 15px Archivo,sans-serif;color:var(--plum);cursor:pointer}.dur button[aria-pressed=true]{background:var(--plum);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}.plan{border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;background:#fff}.plan.hi{border:2px solid var(--gold)}.tag{color:#7a5300;font-weight:700;font-size:14px;float:right}.pr{font-size:42px;font-weight:800;letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums}.per{color:var(--mute);font-size:15px}.plan ul{list-style:none;padding:0;margin:18px 0 24px;flex:1;font-size:15px}.plan li{padding:4px 0 4px 26px;position:relative}.plan li::before{content:"✓";position:absolute;left:2px;color:#1a7a4a;font-weight:800}.plan li.off{color:#75697a}.plan li.off::before{content:"–";color:inherit}.plan .b{text-align:center}.msg{grid-column:1/-1;padding:30px 0;color:var(--mute)}
+details{border-top:1px solid var(--line);padding:18px 0}details:last-of-type{border-bottom:1px solid var(--line)}summary{font-weight:700;font-size:18px;cursor:pointer}details p{margin-top:8px;color:var(--mute);max-width:70ch}
+.faq{display:grid;grid-template-columns:1fr 2fr;gap:56px}
+.end{background:var(--plum);color:#fff}.end .w{display:flex;gap:28px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+footer{background:var(--deep);color:#cdbfd0;font-size:14px;padding:24px 0}footer .w{display:flex;gap:10px 28px;flex-wrap:wrap}footer span:first-child{margin-right:auto}
+@media(max-width:860px){nav{display:none}.hero{padding-top:44px}.hero .top,.steps,.f,.plans,.faq{grid-template-columns:1fr}.also{grid-template-columns:1fr 1fr}.f{gap:24px;padding:40px 0}.steps li{padding-right:0}section{padding:64px 0}.faq{gap:28px}.shot{margin-top:36px}.w{padding:0 18px}header .w{gap:16px}}
+@media(max-width:430px){.also{grid-template-columns:1fr}.in{display:none}.dur{display:flex}.dur button{flex:1;padding:10px 6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="/?home"><img src="img/icon.svg" alt="" width="30" height="30"><span data-site="name">Sheet Optimizer</span></a>
+  <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <a class="in" href="/app.html?login=1">Log in</a><a class="b" href="/app.html">Start free</a>
+</div></header>
+
+<main>
+<div class="hero"><div class="w">
+  <div class="top"><h1>Cut more panels from every sheet.</h1>
+  <div><p>Enter your panels and your sheets. Get a cutting layout your panel saw can follow, with every cut numbered.</p>
+  <div class="cta"><a class="b" href="/app.html">Make a layout free</a><a class="b o" href="#pricing">See prices</a></div></div></div>
+  <div class="shot"><img src="img/app.jpg" width="1440" height="810" alt="The optimizer: panels entered on the left, the cutting layout on the right"></div>
+</div></div>
+
+<section id="how"><div class="w"><h2>From panel list to saw in three steps</h2>
+  <ol class="steps"><li><b>1. Add your panels</b><span>Type them, paste rows from Excel, or import a CSV or Excel file.</span></li>
+  <li><b>2. Set your sheets</b><span>Sheet size, blade thickness, grain direction and price.</span></li>
+  <li><b>3. Press Run</b><span>Print the layouts, the stickers and the material order.</span></li></ol>
+</div></section>
+
+<section id="features" class="alt"><div class="w"><h2>What the workshop gets</h2>
+  <div class="f"><div><h3>Layouts with the cutting order</h3><p>Every cut runs edge to edge, so it works on a panel saw. Red numbers show which cut comes first. The edge band is drawn on each side that needs it.</p></div><figure><img src="img/layout.jpg" width="900" height="600" loading="lazy" alt="Cutting layout with numbered cuts and edge band marks"></figure></div>
+  <div class="f"><div><h3>A sticker for every panel</h3><p>Panel number, size, material, room and customer. Eight standard A4 label sheets, from 6 to 48 stickers a page.</p></div><figure><img src="img/stickers.jpg" width="900" height="600" loading="lazy" alt="Sheet of printed panel stickers"></figure></div>
+  <div class="f"><div><h3>The material order, ready to send</h3><p>Number of sheets for each laminate and metres of edge band, with 10% added for joins and waste.</p></div><figure><img src="img/order.jpg" width="900" height="600" loading="lazy" alt="Laminate purchase order with sheet counts and edge band metres"></figure></div>
+  <div class="also"><div><b>Cost estimate</b><span>Sheet prices give you the material cost of the job.</span></div><div><b>Saved projects</b><span>Open your cut lists on any computer or phone.</span></div><div><b>Error check</b><span>Review finds wrong sizes before you cut.</span></div><div><b>Your name on the PDF</b><span>Your logo, company and client on each page.</span></div></div>
+</div></section>
+
+<section id="pricing"><div class="w"><h2>Start free. Pay when you need more.</h2>
+  <p class="sub">One payment for the full period. Pay by UPI, card or net banking through Razorpay.</p>
+  <div class="dur" id="dur" role="group" aria-label="Plan length" hidden></div>
+  <div class="plans" id="plans" aria-live="polite"><p class="msg">Loading plans…</p></div>
+</div></section>
+
+<section id="faq" class="alt"><div class="w faq"><div><h2>Questions</h2><p class="sub">Something else? <a data-wa="Hi, I have a question" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p></div><div id="qs">
+  <details><summary>Do I need to install anything?</summary><p>No. It runs in the browser on a computer, tablet or phone.</p></details>
+  <details><summary>What is free?</summary><p>Cutting layouts and the layout PDF. Cut numbers, stickers, material orders, edge band and saved projects come with a paid plan.</p></details>
+</div></div></section>
+
+<section class="end"><div class="w"><h2>Try it on your next job.</h2><a class="b" href="/app.html">Make a layout free</a></div></section>
+</main>
+<footer><div class="w"><span>© 2026 <span data-site="name">Sheet Optimizer</span></span><a href="/privacy.html">Privacy</a><a data-wa="Hi" target="_blank" rel="noopener">WhatsApp <span data-site="whatsapp"></span></a></div></footer>
+
+<script>
+(function(){
+  'use strict';
+  // Same list and order as TIER_FEATURE_LIST in js/app-premium.js
+  var F=[['edgeBanding','Edge band effect'],['exportLabels','Panel stickers print'],['exportOrder','Export material order'],['costEstimation','Cost estimation'],['projects','Save projects'],['pdfLogoHeader','Company logo on PDF'],['pdfClientName','Client name on PDF'],['pdfCompanyName','Company name on PDF'],['pdfCustomText','Custom header on PDF'],['cutSequenceTable','Cutting sequence numbers'],['reviewCheck','Error check before cutting']];
+  var D=null,flags={},months=6,plans=document.getElementById('plans'),dur=document.getElementById('dur');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+  function inr(n){return'₹'+Math.round(n).toLocaleString('en-IN')}
+  function get(path){                                  // the server may be waking up: try a few times
+    var n=0;return(function go(){return fetch(SITE.api+path,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){if(++n>3)throw e;return new Promise(function(r){setTimeout(r,2500*n)}).then(go)})})();
+  }
+  function draw(){
+    var ms=D.pricing.map(function(p){return p.months}).filter(function(m,i,a){return a.indexOf(m)===i}).sort(function(a,b){return a-b});
+    if(!ms.length){plans.innerHTML='<p class="msg">Plans are coming soon.</p>';return}
+    if(ms.indexOf(months)<0)months=ms[0];
+    dur.hidden=ms.length<2;dur.innerHTML=ms.map(function(m){return'<button type="button" data-m="'+m+'" aria-pressed="'+(m===months)+'">'+(m===12?'1 year':m+' months')+'</button>'}).join('');
+    var free=F.filter(function(x){return flags[x[0]]==='free'}).map(function(x){return'<li>'+x[1]+'</li>'}).join('');
+    var h='<div class="plan"><h3>Free</h3><div class="pr">₹0</div><div class="per">No card needed</div><ul><li>Sheet optimization</li><li>Cutting layouts and PDF</li>'+free+'</ul><a class="b o" href="/app.html">Start free</a></div>';
+    plans.innerHTML=h+D.tiers.slice().sort(function(a,b){return a.rank-b.rank}).map(function(t){
+      var p=D.pricing.find(function(x){return x.tier_id===t.tier_id&&x.months===months});if(!p)return'';
+      var f=t.features||{};
+      return'<div class="plan'+(t.badge?' hi':'')+'"><div>'+(t.badge?'<span class="tag">'+esc(t.badge)+'</span>':'')+'<h3>'+esc(t.name)+'</h3></div><div class="pr">'+inr(p.price_inr)+'</div><div class="per">for '+(months===12?'1 year':months+' months')+', about '+inr(p.price_inr/months)+' a month</div><ul>'+F.map(function(x){var on=f[x[0]]||flags[x[0]]==='free';return'<li'+(on?'':' class="off"')+'>'+x[1]+(on?'':' (not included)')+'</li>'}).join('')+'</ul><a class="b'+(t.badge?'':' o')+'" href="/app.html?buy=1&amp;tier='+encodeURIComponent(t.tier_id)+'&amp;months='+months+'">Choose '+esc(t.name)+'</a></div>'}).join('');
+  }
+  dur.addEventListener('click',function(e){var m=e.target.dataset.m;if(m){months=+m;draw();dur.querySelector('[data-m="'+m+'"]').focus()}});
+  Promise.all([get('/tiers'),get('/flags').catch(function(){return{}})]).then(function(r){D=r[0];flags=r[1];draw()}).catch(function(){plans.innerHTML='<p class="msg">Plans could not load. Refresh the page, or <a data-x href="https://wa.me/'+SITE.whatsapp.replace(/\D/g,'')+'">ask us on WhatsApp</a>.</p>'});
+  get('/faqs').then(function(j){document.getElementById('qs').insertAdjacentHTML('afterbegin',(j.faqs||[]).map(function(f){return'<details><summary>'+esc(f.question)+'</summary><p>'+esc(f.answer)+'</p></details>'}).join(''))}).catch(function(){});
+})();
+</script>
+</body></html>
