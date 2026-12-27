@@ -6,14 +6,14 @@
 <title>Sheet Optimizer</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/app.css?v=4">
+<link rel="stylesheet" href="css/app.css?v=7">
 <!-- SheetJS loaded on demand for Excel import -->
 <!-- Supabase JS — for Google login -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <!-- Razorpay Checkout -->
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script src="js/site-config.js?v=4"></script>
-<script src="js/meta-pixel.js?v=4"></script>
+<script src="js/site-config.js?v=7"></script>
+<script src="js/meta-pixel.js?v=7"></script>
 </head>
 <body>
 <header>
@@ -59,6 +59,7 @@
   <div id="mob-nav-inner">
     <button class="mob-nav-item" onclick="openProjects();toggleMobNav()">📁 My Projects</button>
     <button class="mob-nav-item" onclick="openClients();toggleMobNav()">👥 Clients</button>
+    <button class="mob-nav-item" onclick="Offcuts.open();toggleMobNav()">♻️ Offcut Stock</button>
     <button class="mob-nav-item" onclick="openPriceBook();toggleMobNav()">📖 Price Book</button>
     <button class="mob-nav-item" onclick="openProfile();toggleMobNav()">👤 My Profile</button>
     <button class="mob-nav-item" onclick="newProject();toggleMobNav()">➕ New Project</button>
@@ -95,6 +96,7 @@
       </div>
       <div class="sec-actions">
         <button class="btn-csv" onclick="openCSV('panels')">↑ Import</button>
+        <button class="btn-csv" id="photo-btn" hidden onclick="openPhotoList()" title="Fill the rows from a photo of a handwritten list">📷 Photo</button>
         <button class="btn btn-ghost btn-sm" onclick="addPanel()">+ Add</button>
         <button class="btn btn-ghost btn-sm" onclick="EBand.open()" title="Edge banding setup">EBand</button>
         <button class="btn btn-ghost btn-sm" id="ri-toggle" aria-pressed="false" onclick="_riShow()" title="Show Room and Item columns (printed on Detailed stickers)">Room/Item</button>
@@ -153,6 +155,18 @@
         </tr></thead>
         <tbody id="stock-tbody"></tbody>
       </table>
+    </div>
+  </div>
+
+  <!-- Offcuts -->
+  <div class="section" style="padding-top:0">
+    <div class="toggle-row">
+      <div><div class="tl">Offcuts</div>
+        <div class="ts-sub" id="offcut-count">Save leftovers and use them first</div></div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="btn btn-ghost btn-sm" onclick="Offcuts.open()">Manage</button>
+        <label class="toggle" title="Use saved offcuts first"><input type="checkbox" id="offcut-toggle" aria-label="Use saved offcuts first" onchange="Offcuts.toggle(this)"><span class="tt"></span></label>
+      </div>
     </div>
   </div>
 
@@ -699,22 +713,26 @@
   </div>
 </div>
 
-<script src="js/eband.js?v=4"></script>
-<script src="js/eband-deduct.js?v=4"></script>
-<script src="js/app-auth.js?v=4"></script>
-<script src="js/welcome-form.js?v=4"></script>
-<script src="js/app-data.js?v=4"></script>
-<script src="js/app-premium.js?v=4"></script>
-<script src="js/app-features.js?v=4"></script>
-<script src="js/app-engine.js?v=4"></script>
-<script src="js/app-projects-sync.js?v=4"></script>
-<script src="js/app-render.js?v=4"></script>
-<script src="js/app-print.js?v=4"></script>
-<script src="js/app-review.js?v=4"></script>
-<script src="js/app-extras.js?v=4"></script>
-<script src="js/units.js?v=4"></script>
-<script src="js/faq.js?v=4"></script>
-<script src="js/app-entry.js?v=4"></script>
+<script src="js/eband.js?v=7"></script>
+<script src="js/eband-deduct.js?v=7"></script>
+<script src="js/app-auth.js?v=7"></script>
+<script src="js/welcome-form.js?v=7"></script>
+<script src="js/app-data.js?v=7"></script>
+<script src="js/app-premium.js?v=7"></script>
+<script src="js/app-features.js?v=7"></script>
+<script src="js/app-engine.js?v=7"></script>
+<script src="js/app-projects-sync.js?v=7"></script>
+<script src="js/app-render.js?v=7"></script>
+<script src="js/app-print.js?v=7"></script>
+<script src="js/app-review.js?v=7"></script>
+<script src="js/app-extras.js?v=7"></script>
+<script src="js/units.js?v=7"></script>
+<script src="js/faq.js?v=7"></script>
+<script src="js/layout-geom.js?v=7"></script>
+<script src="js/layout-edit.js?v=7"></script>
+<script src="js/offcuts.js?v=7"></script>
+<script src="js/photo-list.js?v=7"></script>
+<script src="js/app-entry.js?v=7"></script>
 <!-- Pricing / Upgrade Modal -->
 <div class="upgrade-overlay" id="pricing-modal" style="display:none" onclick="if(event.target===this)closePricing()">
   <div class="upgrade-box pm-box">

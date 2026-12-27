@@ -57,6 +57,7 @@ async function fetchPlanAndFlags(){
       FEATURE_FLAGS = await flagsRes.json();
       localStorage.setItem('opt_flags', JSON.stringify(FEATURE_FLAGS));
     }
+    if(typeof Offcuts !== 'undefined') Offcuts.paint();
   } catch(e){ /* use cached values */ }
   // Resume a pending buy if the user just logged in via the Buy button.
   try {
@@ -134,7 +135,7 @@ function updateUpgradeBtn(){
   });
 }
 // Nothing left to upgrade to: the plan has every feature
-function hasTopPlan(){ return isPro() && TIER_FEATURE_LIST.every(f => PLAN_FEATURES[f[0]] === true); }
+function hasTopPlan(){ return isPro() && tierFeatures().every(f => PLAN_FEATURES[f[0]] === true); }
 
 function requirePro(featureKey, cb){
   const flagKey = FLAG_KEY_MAP[featureKey] || featureKey;
@@ -155,7 +156,7 @@ let _tierData       = null;   // { tiers:[], pricing:[] }
 let PLAN_TIER_ID = null;      // the user's plan
 let PLAN_EXPIRES_AT = null;
 
-// The 11 gateable features, in display order. Must match admin OPT_FEATURES keys.
+// The gateable features, in display order. Must match admin OPT_FEATURES keys.
 const TIER_FEATURE_LIST = [
   ['edgeBanding',      'Edge band effect'],
   ['exportLabels',     'Panel stickers print'],
@@ -168,7 +169,12 @@ const TIER_FEATURE_LIST = [
   ['pdfCustomText',    'PDF — Custom header'],
   ['cutSequenceTable', 'Cutting sequence badge'],
   ['reviewCheck',      'Review check'],
+  ['manualEdit',       'Move pieces by hand'],
+  ['offcuts',          'Offcut stock'],
+  ['photoList',        'Photo to cut list'],
 ];
+// Photo to cut list is only offered once the server is set up for it
+function tierFeatures(){ return TIER_FEATURE_LIST.filter(f => f[0] !== 'photoList' || window.PHOTO_READY); }
 
 async function openPricing(featureName=''){
   // Open for everyone — logged-out users can browse plans.
@@ -253,7 +259,7 @@ function renderTierColumns(){
       <div class="pm-name">${esc(t.name)} — ${_durName(_selectedMonths)}</div>
       <div class="pm-price">${price != null ? _inr(price) : '<span class="pm-na">Not available</span>'}</div>
       <div class="pm-per">${price != null ? _inr(price / _selectedMonths) + '/month' : '&nbsp;'}${t.subtitle ? ' · ' + esc(t.subtitle) : ''}</div>
-      <ul class="pm-feats">${TIER_FEATURE_LIST.map(x => `<li class="${f[x[0]] === true ? '' : 'off'}">${x[1]}</li>`).join('')}</ul>
+      <ul class="pm-feats">${tierFeatures().map(x => `<li class="${f[x[0]] === true ? '' : 'off'}">${x[1]}</li>`).join('')}</ul>
       ${btn}
     </div>`;
   }).join('');
@@ -263,6 +269,26 @@ function selectTier(tierId){
   _selectedTier = tierId;
   document.querySelectorAll('#pricing-tiers .tier-col').forEach(el => {
     el.classList.toggle('selected', el.id === 'tier-'+tierId);
+  });
+}
+
+// Asked before payment only while /admin, Settings says that plans are sold in one state. Gives back the state code, or null when closed.
+const GST_STATES = {'35':'Andaman and Nicobar Islands','37':'Andhra Pradesh','12':'Arunachal Pradesh','18':'Assam','10':'Bihar','04':'Chandigarh','22':'Chhattisgarh','26':'Dadra and Nagar Haveli and Daman and Diu','07':'Delhi','30':'Goa','24':'Gujarat','06':'Haryana','02':'Himachal Pradesh','01':'Jammu and Kashmir','20':'Jharkhand','29':'Karnataka','32':'Kerala','38':'Ladakh','31':'Lakshadweep','23':'Madhya Pradesh','27':'Maharashtra','14':'Manipur','17':'Meghalaya','15':'Mizoram','13':'Nagaland','21':'Odisha','34':'Puducherry','03':'Punjab','08':'Rajasthan','11':'Sikkim','33':'Tamil Nadu','36':'Telangana','16':'Tripura','09':'Uttar Pradesh','05':'Uttarakhand','19':'West Bengal'};
+function askState(price){
+  return new Promise(done => {
+    let old = ''; try { old = localStorage.getItem('opt_state') || ''; } catch(e){}
+    const d = document.createElement('div');
+    d.className = 'modal-overlay'; d.id = 'state-modal'; d.style.display = 'flex'; d.style.zIndex = 100000;
+    d.innerHTML = `<form class="modal so-modal so-bill" role="dialog" aria-modal="true" aria-labelledby="st-t" novalidate>
+      <div class="so-mh"><div class="modal-title" id="st-t">Where are you?</div><button type="button" class="btn btn-ghost" id="st-x" aria-label="Close">✕</button></div>
+      <label for="st-state">State</label><select id="st-state"><option value="">Choose your state</option>${Object.entries(GST_STATES).sort((a,b)=>a[1]<b[1]?-1:1).map(([k,v])=>`<option value="${k}"${k===old?' selected':''}>${v}</option>`).join('')}</select>
+      <div class="so-err" id="st-err" role="alert" hidden>Choose your state.</div>
+      <div class="modal-btns"><button type="submit" class="btn btn-accent">Pay ₹${Number(price).toLocaleString('en-IN')}</button></div></form>`;
+    document.body.appendChild(d);
+    const sel = d.querySelector('#st-state'), end = v => { d.remove(); done(v); };
+    d.querySelector('#st-x').onclick = () => end(null); sel.focus();
+    d.onkeydown = e => { if(e.key === 'Escape') end(null); };
+    d.querySelector('form').onsubmit = e => { e.preventDefault(); if(!sel.value){ d.querySelector('#st-err').hidden = false; sel.focus(); return; } try { localStorage.setItem('opt_state', sel.value); } catch(x){} end(sel.value); };
   });
 }
 
@@ -283,12 +309,16 @@ async function startPayment(){
   }
 
   try {
+    let state = '';
+    const set = await fetch(`${API_URL}/settings`, {cache:'no-store'}).then(r => r.json()).catch(() => ({}));
+    if((set.settings || {}).onlyState){ state = await askState(price); if(!state) return; }
     const res = await fetch(`${API_URL}/payments/create-order`, {
       method:'POST',
       headers:{'Content-Type':'application/json', ...authHeader()},
       body: JSON.stringify({
         tierId:  _selectedTier,
         months:  _selectedMonths,
+        state,
       })
     });
     const order = await res.json();

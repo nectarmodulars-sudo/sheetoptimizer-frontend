@@ -414,10 +414,13 @@ function setInnerLam(mat, side, checked){
   updateInnerLamTotal();
 }
 
+// Saved offcuts are already in the workshop: never on the order
+function sheetsToBuy(sheets){ return sheets.filter(s=>!s.offcutId); }
+
 function updateInnerLamTotal(){
   if(!_lastSheets||!_lastSheets.length) return;
   const matMap={};
-  for(const s of _lastSheets){
+  for(const s of sheetsToBuy(_lastSheets)){
     if(!matMap[s.material]) matMap[s.material]=0;
     matMap[s.material]++;
   }
@@ -444,7 +447,7 @@ function renderOrderPreview(){
   const el = document.getElementById('eo-preview');
   if(!el) return;
   const matMap = {};
-  for(const s of _lastSheets){
+  for(const s of sheetsToBuy(_lastSheets)){
     if(!matMap[s.material]) matMap[s.material] = { sheets:0, size:`${_xd(s.L)} × ${_xd(s.W)}` };
     matMap[s.material].sheets++;
   }
@@ -483,7 +486,7 @@ function renderOrderPreview(){
 
 function calcInnerLaminate(sheets){
   const matMap={};
-  for(const s of sheets){
+  for(const s of sheetsToBuy(sheets)){
     if(!matMap[s.material]) matMap[s.material]={sheets:0,size:`${_xd(s.L)} × ${_xd(s.W)}`};
     matMap[s.material].sheets++;
   }
@@ -498,7 +501,7 @@ function doExportOrderPDF(){
   const clientName = document.getElementById('eo-client')?.value.trim() || _resultClientName || '';
   const bizName    = document.getElementById('eo-biz')?.value.trim() || profile.biz || '';
   const matMap = {};
-  for(const s of _lastSheets){
+  for(const s of sheetsToBuy(_lastSheets)){
     if(!matMap[s.material]) matMap[s.material] = { sheets:0, size:`${_xd(s.L)} × ${_xd(s.W)}` };
     matMap[s.material].sheets++;
   }
@@ -567,7 +570,7 @@ function doExportOrderPDF(){
       <tfoot>
         <tr style="background:#f8f8f8">
           <td colspan="2" style="padding:10px 14px;font-weight:900;text-align:right">TOTAL SHEETS:</td>
-          <td style="padding:10px 14px;font-weight:900;font-size:20px;color:#1264A3;font-family:monospace">${_lastSheets.length}</td>
+          <td style="padding:10px 14px;font-weight:900;font-size:20px;color:#1264A3;font-family:monospace">${sheetsToBuy(_lastSheets).length}</td>
         </tr>
         ${ilTotal>0?`<tr style="background:#fdf3e7">
           <td colspan="2" style="padding:10px 14px;font-weight:700;color:#7c4a00">Inner Laminate</td>
@@ -601,7 +604,7 @@ function doExportOrderExcel(){
   const bizName    = document.getElementById('eo-biz')?.value.trim() || profile.biz || '';
   const date = new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
   const matMap = {};
-  for(const s of _lastSheets){
+  for(const s of sheetsToBuy(_lastSheets)){
     if(!matMap[s.material]) matMap[s.material] = { sheets:0, size:`${_xd(s.L)} × ${_xd(s.W)}` };
     matMap[s.material].sheets++;
   }
@@ -625,7 +628,7 @@ function doExportOrderExcel(){
   <table border="1" style="font-family:Arial;border-collapse:collapse">
     <tr><th>Material</th><th>Sheet Size</th><th>Qty (Sheets)</th></tr>
     ${Object.entries(matMap).map(([mat,d])=>`<tr><td>${esc(mat)}</td><td>${d.size} ${_xsuf()}</td><td style="font-weight:900;font-size:16px;color:#1264A3">${d.sheets}</td></tr>`).join('')}
-    <tr class="total"><td colspan="2" style="text-align:right;font-weight:900">TOTAL SHEETS:</td><td style="font-weight:900;font-size:18px;color:#1264A3">${_lastSheets.length}</td></tr>
+    <tr class="total"><td colspan="2" style="text-align:right;font-weight:900">TOTAL SHEETS:</td><td style="font-weight:900;font-size:18px;color:#1264A3">${sheetsToBuy(_lastSheets).length}</td></tr>
     ${ilTotal2>0?`<tr style="background:#fdf3e7"><td colspan="2" style="font-weight:700;color:#7c4a00">Inner Laminate</td><td style="font-weight:900;color:#7c4a00">${ilTotal2}</td></tr>`:''}
   </table>
   ${ebData.length?`

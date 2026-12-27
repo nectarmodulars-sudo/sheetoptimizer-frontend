@@ -222,7 +222,7 @@ function useClientInProject(id){
 }
 
 // ══ EXPORT ══
-let _lastSheets=[], _lastUnfitted=[];
+let _lastSheets=[], _lastUnfitted=[], _lastSig='';   // _lastSig: the panel list these results were made from
 function exportCSV(){
   if(!_lastSheets.length){alert('Run optimizer first');return;}
   let csv='Sheet,Material,Sheet Size,Panel Label,Width,Height,Pos X,Pos Y,Rotated\n';
@@ -389,6 +389,9 @@ function saveProject(){
     kerf:   +document.getElementById('kerf').value||3,
     matchMat: document.getElementById('mat-toggle').checked,
   };
+  // A layout moved by hand cannot be made again with RUN, so it is saved with the cut list
+  if(handEdited() && _lastSig===layoutSig())
+    cutlistData.layout = { sheets:_lastSheets.map(({_cutSeq,...s})=>s), unfitted:_lastUnfitted };
 
   const isNew = document.getElementById('sp-existing-fields').style.display==='none';
 
@@ -523,6 +526,11 @@ function loadCutList(projId, clId){
   closeProjects();
   document.getElementById('results').style.display='none';
   document.getElementById('empty-state').style.display='flex';
+  if(cl.layout && cl.layout.sheets && cl.layout.sheets.length){
+    _lastSig=layoutSig(); window._offcutSaved=0;
+    const lay=JSON.parse(JSON.stringify(cl.layout));
+    renderResults(lay.sheets, lay.unfitted||[], +document.getElementById('scale').value||1);
+  }
 }
 
 function deleteCutList(projId, clId){

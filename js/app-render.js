@@ -20,7 +20,8 @@ function renderResults(sheets,unfitted,scale){
   for(const s of sheets){
     const m=s.material;
     if(!matMap[m])matMap[m]={sheets:0,pieces:0,usedArea:0,totalArea:0,size:`${_dim(s.L,s.W)}`,ebMm:0};
-    matMap[m].sheets++;
+    if(s.offcutId) matMap[m].offcuts=(matMap[m].offcuts||0)+1;      // not bought, so not counted as a sheet
+    else { if(!matMap[m].sheets) matMap[m].size=`${_dim(s.L,s.W)}`; matMap[m].sheets++; }
     matMap[m].totalArea+=s.L*s.W;
     for(const p of s.placed){
       matMap[m].usedArea+=p.pw*p.ph;
@@ -61,7 +62,7 @@ function renderResults(sheets,unfitted,scale){
     return `<tr id="matrow_${i}">
       <td class="mt-mat"><a class="mt-jump" href="#" data-mat="${esc(mat)}" title="Go to the first ${esc(mat)} sheet" onclick="event.preventDefault();jumpToMaterial(this.dataset.mat)"><span class="mt-dot" style="background:${col}"></span>${esc(mat)}</a></td>
       <td class="mt-size">${d.size}</td>
-      <td class="mt-num"><span class="mat-sheets-badge mt-jump-badge" data-mat="${esc(mat)}" title="Go to the first ${esc(mat)} sheet" onclick="jumpToMaterial(this.dataset.mat)" style="background:${col}18;color:${col};border-color:${col}30">${d.sheets}</span></td>
+      <td class="mt-num"><span class="mat-sheets-badge mt-jump-badge" data-mat="${esc(mat)}" title="Go to the first ${esc(mat)} sheet" onclick="jumpToMaterial(this.dataset.mat)" style="background:${col}18;color:${col};border-color:${col}30">${d.sheets}</span>${d.offcuts?` <small>+${d.offcuts} offcut${d.offcuts>1?'s':''}</small>`:''}</td>
       <td class="mt-num">${d.pieces}</td>
       <td class="mt-num mt-eb" title="Edge banding — exact: ${ebMtr} mtr · order +10%: ${ebOrder} mtr">${ebCell(d,i,ebOrder)}</td>
       <td class="mt-num mt-waste"><span class="sheet-waste-badge waste-good">${usedPct.toFixed(1)}%</span></td>
@@ -144,13 +145,15 @@ function renderResults(sheets,unfitted,scale){
   </div>
 
   <div class="stats-bar">
-    <div class="stat-card"><div class="stat-label">Total Sheets</div><div class="stat-value">${sheets.length}</div></div>
+    <div class="stat-card"><div class="stat-label">Total Sheets</div><div class="stat-value">${sheets.filter(s=>!s.offcutId).length}</div></div>
+    ${sheets.some(s=>s.offcutId)?`<div class="stat-card"><div class="stat-label">Offcuts used</div><div class="stat-value">${sheets.filter(s=>s.offcutId).length}</div></div>`:''}
     <div class="stat-card"><div class="stat-label">Materials</div><div class="stat-value">${matEntries.length}</div></div>
     <div class="stat-card"><div class="stat-label">Pieces</div><div class="stat-value">${totPieces}</div></div>
     <div class="stat-card"><div class="stat-label">Cuts</div><div class="stat-value">${totCuts}</div></div>
     <div class="stat-card"><div class="stat-label">Cut Length</div><div class="stat-value">${totCutLen.toLocaleString()} mm</div></div>
     ${unfitted.length?`<div class="stat-card"><div class="stat-label">Unfitted</div><div class="stat-value danger">${unfitted.length}</div></div>`:''}
   </div>
+  ${typeof Offcuts!=='undefined'?Offcuts.resultHtml(sheets):''}
   ${cost.hasPrice?`
   ${hasFeature('costEstimation')?`
   <div class="cost-summary no-print">
@@ -196,7 +199,7 @@ function renderResults(sheets,unfitted,scale){
     const cs=calcCuts(s);
 
     // Compute cut sequence
-    const cutSeq = computeCutSequence(s);
+    const cutSeq = computeCutSequence(typeof Offcuts!=='undefined'?Offcuts.forCuts(s):s);
     s._cutSeq = cutSeq; // attach to sheet for buildSVG
 
     const cutRows=s.placed.map((p,i)=>{
@@ -260,7 +263,9 @@ function renderResults(sheets,unfitted,scale){
           <span class="sh-size" style="font-family:var(--mono);font-size:11px;color:var(--sl-text2)">${_dim(s.L,s.W)} ${_uSuffix()}</span>
           <span class="sheet-material-banner">${esc(s.material)}</span>
           <span class="sheet-waste-badge waste-good">${usedPct}% used</span>
+          ${s.offcutId?'<span class="so-tag">Saved offcut</span>':''}${s.edited?'<span class="so-tag no-print">Moved by hand</span>':''}
         </div>
+        <button class="btn-print-pdf no-print" onclick="openLayoutEdit(${si-1})">Move pieces${hasFeature('manualEdit')?'':' ⭐'}</button>
       </div>
       <div class="sheet-stats">
         <div class="sstat"><div class="sstat-label">Used</div><div class="sstat-val">${(ua/1e6).toFixed(4)} m² (${usedPct}%)</div></div>

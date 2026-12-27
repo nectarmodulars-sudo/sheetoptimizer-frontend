@@ -291,6 +291,8 @@ function buildSVG(sheet, scale, customFonts={}) {
     o += `<line x1="${ML}" y1="${sy}" x2="${ML+bW}" y2="${sy}" class="sv-gr" stroke-width="0.4"/>`;
   }
 
+  if (typeof Offcuts !== 'undefined') o += Offcuts.svg(sheet, s, ML, MT);
+
   // Pieces — width dim on top, height dim on right (inset), label orientation matches piece shape
   for (const p of sheet.placed) {
     const px = ML + Math.round(p.x  * s);
@@ -361,7 +363,7 @@ function buildSVG(sheet, scale, customFonts={}) {
         o += EBand.drawBands({
           x: px, y: py, pw, ph,
           band: svgPanelMatch.band,
-          rotated: p.piece.rotated || false,
+          rotated: p.piece.rotated !== undefined ? p.piece.rotated : _ld.rotated,
           print: !!(customFonts && customFonts.srNo),
         });
       }

@@ -19,8 +19,8 @@
   // Signed in already? Open the app. "/?home" always shows this page.
   (function(){try{if(/[?&]home/.test(location.search))return;for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){location.replace('/app.html');return;}}}catch(e){}})();
 </script>
-<script src="js/site-config.js?v=4"></script>
-<script src="js/meta-pixel.js?v=4" defer></script>
+<script src="js/site-config.js?v=7"></script>
+<script src="js/meta-pixel.js?v=7" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,600;112,700;112,800&display=swap" rel="stylesheet">
 <style>
@@ -87,20 +87,20 @@ footer{background:var(--deep);color:#BFC7D0;font-size:14px;padding:24px 0}footer
   <div class="plans" id="plans" aria-live="polite"><p class="msg">Loading plans…</p></div>
 </div></section>
 
-<section id="faq" class="alt"><div class="w faq"><div><h2>Questions</h2><p class="sub">Something else? <a data-wa="Hi, I have a question" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p></div><div id="qs">
+<section id="faq" class="alt"><div class="w faq"><div><h2>Questions</h2><p class="sub">Something else? <a href="https://wa.me/917507744859" data-wa="Hi, I have a question" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p></div><div id="qs">
   <details><summary>Do I need to install anything?</summary><p>No. It runs in the browser on a computer, tablet or phone.</p></details>
   <details><summary>What is free?</summary><p>Cutting layouts and the layout PDF. Cut numbers, stickers, material orders, edge band and saved projects come with a paid plan.</p></details>
 </div></div></section>
 
 <section class="end"><div class="w"><h2>Try it on your next job.</h2><a class="b" href="/app.html">Make a layout free</a></div></section>
 </main>
-<footer><div class="w"><span>© 2026 <span data-site="name">Sheet Optimizer</span></span><a href="/terms.html">Terms</a><a href="/refund.html">Refunds</a><a href="/shipping.html">Shipping</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a data-wa="Hi" target="_blank" rel="noopener">WhatsApp <span data-site="whatsapp"></span></a></div></footer>
+<footer><div class="w"><span>© 2026 <span data-site="name">Sheet Optimizer</span></span><a href="/terms.html">Terms</a><a href="/refund.html">Refunds</a><a href="/shipping.html">Shipping</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="https://wa.me/917507744859" data-wa="Hi" target="_blank" rel="noopener">WhatsApp <span data-site="whatsapp">+91 75077 44859</span></a></div></footer>
 
 <script>
 (function(){
   'use strict';
   // Same list and order as TIER_FEATURE_LIST in js/app-premium.js
-  var F=[['edgeBanding','Edge band effect'],['exportLabels','Panel stickers print'],['exportOrder','Export material order'],['costEstimation','Cost estimation'],['projects','Save projects'],['pdfLogoHeader','Company logo on PDF'],['pdfClientName','Client name on PDF'],['pdfCompanyName','Company name on PDF'],['pdfCustomText','Custom header on PDF'],['cutSequenceTable','Cutting sequence numbers'],['reviewCheck','Error check before cutting']];
+  var F=[['edgeBanding','Edge band effect'],['exportLabels','Panel stickers print'],['exportOrder','Export material order'],['costEstimation','Cost estimation'],['projects','Save projects'],['pdfLogoHeader','Company logo on PDF'],['pdfClientName','Client name on PDF'],['pdfCompanyName','Company name on PDF'],['pdfCustomText','Custom header on PDF'],['cutSequenceTable','Cutting sequence numbers'],['reviewCheck','Error check before cutting'],['manualEdit','Move pieces by hand'],['offcuts','Offcut stock: leftovers used first'],['photoList','Photo of a handwritten list to rows']];
   var D=null,flags={},months=6,plans=document.getElementById('plans'),dur=document.getElementById('dur');
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
   function inr(n){return'₹'+Math.round(n).toLocaleString('en-IN')}
@@ -120,7 +120,7 @@ footer{background:var(--deep);color:#BFC7D0;font-size:14px;padding:24px 0}footer
       return'<div class="plan'+(t.badge?' hi':'')+'"><div>'+(t.badge?'<span class="tag">'+esc(t.badge)+'</span>':'')+'<h3>'+esc(t.name)+'</h3></div><div class="pr">'+inr(p.price_inr)+'</div><div class="per">for '+(months===12?'1 year':months+' months')+', about '+inr(p.price_inr/months)+' a month</div><ul>'+F.map(function(x){var on=f[x[0]]||flags[x[0]]==='free';return'<li'+(on?'':' class="off"')+'>'+x[1]+(on?'':' (not included)')+'</li>'}).join('')+'</ul><a class="b'+(t.badge?'':' o')+'" href="/app.html?buy=1&amp;tier='+encodeURIComponent(t.tier_id)+'&amp;months='+months+'">Choose '+esc(t.name)+'</a></div>'}).join('');
   }
   dur.addEventListener('click',function(e){var m=e.target.dataset.m;if(m){months=+m;draw();dur.querySelector('[data-m="'+m+'"]').focus()}});
-  Promise.all([get('/tiers'),get('/flags').catch(function(){return{}})]).then(function(r){D=r[0];flags=r[1];draw()}).catch(function(){plans.innerHTML='<p class="msg">Plans could not load. Refresh the page, or <a data-x href="https://wa.me/'+SITE.whatsapp.replace(/\D/g,'')+'">ask us on WhatsApp</a>.</p>'});
+  Promise.all([get('/tiers'),get('/flags').catch(function(){return{}}),get('/settings').catch(function(){return{}})]).then(function(r){D=r[0];flags=r[1];if(!(r[2].settings||{}).photoList)F=F.filter(function(x){return x[0]!=='photoList'});draw()}).catch(function(){plans.innerHTML='<p class="msg">Plans could not load. Refresh the page, or <a data-x href="https://wa.me/'+SITE.whatsapp.replace(/\D/g,'')+'">ask us on WhatsApp</a>.</p>'});
   get('/faqs').then(function(j){document.getElementById('qs').insertAdjacentHTML('afterbegin',(j.faqs||[]).map(function(f){return'<details><summary>'+esc(f.question)+'</summary><p>'+esc(f.answer)+'</p></details>'}).join(''))}).catch(function(){});
 })();
 </script>
