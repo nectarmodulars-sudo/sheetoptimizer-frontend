@@ -440,10 +440,10 @@ table.cuts-table{width:100%;border-collapse:collapse;font-family:var(--mono);fon
 }
 .hdr-btn:hover{background:rgba(255,255,255,.22);color:#fff}
 .hdr-btn-new{
-  background:rgba(255,138,43,.15);border-color:rgba(255,138,43,.4)!important;
-  color:var(--sl-yellow)!important;
+  background:transparent;border-color:rgba(255,255,255,.28);color:#fff;
+  font-size:13px;font-weight:500;padding:7px 14px;border-radius:8px;gap:7px;
 }
-.hdr-btn-new:hover{background:rgba(255,138,43,.25)!important;color:var(--sl-yellow)!important}
+.hdr-btn-new:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5)}
 
 a.hdr-btn,a.mob-nav-item{text-decoration:none;white-space:nowrap}
 
