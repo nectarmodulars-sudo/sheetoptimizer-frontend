@@ -552,7 +552,7 @@ function doExportOrderPDF(){
     <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #0F2742">
       <div>
         <div class="doc-brand">
-          <div class="doc-brand-logo">✂</div>
+          <img src="${SITE.icon}" alt="" style="width:24px;height:24px">
           <span class="doc-brand-name">${esc(SITE.name)}</span>
           <span style="font-size:11px;color:#aaa">${esc(SITE.domain)}</span>
         </div>
@@ -620,7 +620,7 @@ function doExportOrderExcel(){
     .eb-th{background:#1a7a4a;color:white;padding:8px 12px;font-size:12px}
     .eb-order{font-weight:900;color:#007A5A}
   </style></head><body>
-  <p style="font-family:Arial;font-size:16px;font-weight:900;color:#0F2742;margin-bottom:2px">✂ ${esc(SITE.name)} — Laminate Purchase Order</p>
+  <p style="font-family:Arial;font-size:16px;font-weight:900;color:#0F2742;margin-bottom:2px">${esc(SITE.name)} — Laminate Purchase Order</p>
   <p style="font-family:Arial;font-size:10px;color:#aaa">${esc(SITE.domain)} &nbsp;·&nbsp; Generated: ${date}</p>
   ${bizName?`<p style="font-family:Arial;color:#555">Company: <strong>${esc(bizName)}</strong></p>`:''}
   ${clientName?`<p style="font-family:Arial;color:#555">Customer: <strong>${esc(clientName)}</strong></p>`:''}
@@ -638,7 +638,7 @@ function doExportOrderExcel(){
     ${ebData.map(e=>`<tr><td>${esc(e.material)}</td><td>${e.metres}</td><td class="eb-order">${e.orderMetres}</td></tr>`).join('')}
   </table>
   <p style="font-family:Arial;font-size:10px;color:#888">+10% added for joins and waste</p>`:''}
-  <p style="font-family:Arial;font-size:10px;color:#aaa;margin-top:16px;border-top:1px solid #eee;padding-top:8px">✂ ${esc(SITE.name)} &nbsp;·&nbsp; ${esc(SITE.domain)} &nbsp;·&nbsp; Cut smarter. Waste less.</p>
+  <p style="font-family:Arial;font-size:10px;color:#aaa;margin-top:16px;border-top:1px solid #eee;padding-top:8px">${esc(SITE.name)} &nbsp;·&nbsp; ${esc(SITE.domain)} &nbsp;·&nbsp; Cut smarter. Waste less.</p>
   </body></html>`;
   const blob = new Blob([html], {type:'application/vnd.ms-excel;charset=utf-8'});
   const a = document.createElement('a');

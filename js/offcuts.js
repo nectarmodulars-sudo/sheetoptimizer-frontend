@@ -11,6 +11,10 @@
   function min() { var m = get('opt_offcuts_min', [150, 400]); return Array.isArray(m) && +m[0] > 0 && +m[1] > 0 ? [+m[0], +m[1]] : [150, 400]; }
   function mapMat(m) { return typeof MatConsolidate !== 'undefined' ? MatConsolidate.mapMaterial(m) : m; }
   function norm(m) { return String(m || '').trim().toUpperCase(); }
+  // Unticked offcuts stay in stock but RUN does not use them. A new offcut is ticked.
+  function skipped() { var v = get(key() + '_skip', []); return Array.isArray(v) ? v : []; }
+  function picked() { var k = skipped(); return list.filter(function (o) { return k.indexOf(o.id) < 0; }); }
+  function pick(ids, yes) { var k = skipped().filter(function (i) { return ids.indexOf(i) < 0 && list.some(function (o) { return o.id === i; }); }); put(key() + '_skip', yes ? k : k.concat(ids)); }
   function newId() { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); }
   function dim(o) { return _dimP(o.w, o.h) + ' ' + _uSuffix(); }
 
@@ -40,7 +44,7 @@
   function forRun() {
     if (!on() || !hasFeature('offcuts')) return [];
     var mats = {}; panelRows.forEach(function (p) { mats[norm(mapMat(p.material))] = 1; });
-    return list.filter(function (o) { return mats[norm(mapMat(o.material))]; }).map(function (o) { return { id: o.id, material: mapMat(o.material), w: o.w, h: o.h }; });
+    return picked().filter(function (o) { return mats[norm(mapMat(o.material))]; }).map(function (o) { return { id: o.id, material: mapMat(o.material), w: o.w, h: o.h }; });
   }
 
   // ── Leftovers of a result ──
@@ -82,17 +86,20 @@
 
   function open() { if (!hasFeature('offcuts') && !list.length) return showUpgrade('Offcut stock'); if (loadedFor !== user() || failed) load(); render(); }
   function render() {
-    var m = min(), hw = _dordR() === 'hw';
+    var m = min(), hw = _dordR() === 'hw', old = document.getElementById('oc-list'), top = old ? old.scrollTop : 0;
     var mats = [...new Map(list.map(function (o) { return [norm(o.material), o.material]; })).values()].sort();
     var d = modal('offcuts-modal', head('Offcut stock', 'offcuts-modal') +
-      '<div class="modal-sub">Saved leftovers. RUN uses them before full sheets.' + (user() ? '' : ' Kept only in this browser until you sign in.') + '</div>' +
+      '<div class="modal-sub">Tick the offcuts to use before full sheets.' + (user() ? '' : ' Kept only in this browser until you sign in.') + '</div>' +
       (failed ? '<div class="so-err">Your saved offcuts could not be loaded. This list may be old. <a href="#" onclick="Offcuts.load();return false">Try again</a></div>' : '') +
       '<form id="oc-add" class="so-row"><input type="text" id="oc-mat" list="oc-mats" placeholder="Material" aria-label="Material" required><datalist id="oc-mats">' + allMats().map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' +
       '<input type="number" id="oc-a" min="0" step="any" placeholder="' + (hw ? 'H' : 'W') + '" aria-label="' + (hw ? 'Height' : 'Width') + '" required><input type="number" id="oc-b" min="0" step="any" placeholder="' + (hw ? 'W' : 'H') + '" aria-label="' + (hw ? 'Width' : 'Height') + '" required><input type="number" id="oc-q" min="1" max="50" value="1" aria-label="Quantity"><button class="btn btn-accent" type="submit">Add</button></form><div id="oc-err" class="so-err" hidden></div>' +
-      '<div class="so-list">' + (list.length ? mats.map(function (mt) {
-        return '<div class="so-mat">' + esc(mt) + '</div>' + list.filter(function (o) { return norm(o.material) === norm(mt); }).sort(function (a, b) { return b.w * b.h - a.w * a.h; }).map(function (o) {
-          return '<div class="so-item"><b>' + dim(o) + '</b><span>' + esc(o.note || '') + '</span><button class="del-btn" style="color:#C62828" data-del="' + esc(o.id) + '" aria-label="Delete offcut ' + dim(o) + '">✕</button></div>'; }).join(''); }).join('') : '<p class="so-empty">No offcuts saved yet. Add one above, or press “Job is cut” under a result.</p>') + '</div>' +
-      '<div class="so-row so-min">Only suggest leftovers of at least <input type="number" id="oc-m1" min="0" step="any" value="' + _ud(m[0]) + '" aria-label="Smallest side"> × <input type="number" id="oc-m2" min="0" step="any" value="' + _ud(m[1]) + '" aria-label="Longest side"> ' + _uSuffix() + '</div>');
+      (list.length ? '<label class="so-all"><input type="checkbox" id="oc-all"> Select all</label>' : '') + '<div class="so-list" id="oc-list">' + (list.length ? mats.map(function (mt) {
+        return '<label class="so-mat so-pick"><input type="checkbox" data-mat="' + esc(norm(mt)) + '"> ' + esc(mt) + '</label>' + list.filter(function (o) { return norm(o.material) === norm(mt); }).sort(function (a, b) { return b.w * b.h - a.w * a.h; }).map(function (o) {
+          return '<div class="so-item"><label class="so-pick"><input type="checkbox" data-pick="' + esc(o.id) + '" data-of="' + esc(norm(o.material)) + '"><b>' + dim(o) + '</b><span>' + esc(o.note || '') + '</span></label><button class="del-btn" style="color:#C62828" data-del="' + esc(o.id) + '" aria-label="Delete offcut ' + dim(o) + '">✕</button></div>'; }).join(''); }).join('') : '<p class="so-empty">No offcuts saved yet. Add one above, or press “Job is cut” under a result.</p>') + '</div>' +
+      '<div class="so-row so-min">Only suggest leftovers of at least <input type="number" id="oc-m1" min="0" step="any" value="' + _ud(m[0]) + '" aria-label="Smallest side"> × <input type="number" id="oc-m2" min="0" step="any" value="' + _ud(m[1]) + '" aria-label="Longest side"> ' + _uSuffix() + '</div>' +
+      (list.length ? '<div class="so-use"><span id="oc-n" aria-live="polite"></span><button class="btn btn-accent" id="oc-use"></button></div>' : ''));
+    if (list.length) ticks(d);
+    d.querySelector('#oc-list').scrollTop = top;
     var err = d.querySelector('#oc-err');
     function fail(e) { err.hidden = false; err.textContent = errText(e); }
     d.querySelector('#oc-add').onsubmit = async function (e) {
@@ -105,6 +112,25 @@
     };
     d.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = async function () { b.disabled = true; try { await save([], [b.dataset.del]); render(); } catch (x) { fail(x); b.disabled = false; } }; });
     ['oc-m1', 'oc-m2'].forEach(function (i) { d.querySelector('#' + i).onchange = function () { put('opt_offcuts_min', [d2mm(d.querySelector('#oc-m1').value) || 150, d2mm(d.querySelector('#oc-m2').value) || 400]); redraw(); }; });
+  }
+  function ticks(d) {
+    var boxes = [].slice.call(d.querySelectorAll('[data-pick]')), groups = [].slice.call(d.querySelectorAll('[data-mat]')), all = d.querySelector('#oc-all');
+    function mark(b, a) { var n = a.filter(function (x) { return x.checked; }).length; b.checked = n === a.length; b.indeterminate = n > 0 && n < a.length; return n; }
+    function show() {
+      var k = skipped(); boxes.forEach(function (b) { b.checked = k.indexOf(b.dataset.pick) < 0; b.closest('.so-item').classList.toggle('so-skip', !b.checked); });
+      groups.forEach(function (g) { mark(g, boxes.filter(function (b) { return b.dataset.of === g.dataset.mat; })); });
+      var n = mark(all, boxes); d.querySelector('#oc-n').textContent = n + ' of ' + boxes.length + ' selected';
+      d.querySelector('#oc-use').textContent = n ? 'Use these offcuts now' : 'Use full sheets only';
+    }
+    function set(a, yes) { pick(a.map(function (b) { return b.dataset.pick; }), yes); show(); paint(); }
+    boxes.forEach(function (b) { b.onchange = function () { set([b], b.checked); }; });
+    groups.forEach(function (g) { g.onchange = function () { set(boxes.filter(function (b) { return b.dataset.of === g.dataset.mat; }), g.checked); }; });
+    all.onchange = function () { set(boxes, all.checked); };
+    d.querySelector('#oc-use').onclick = function () {
+      if (!hasFeature('offcuts')) return showUpgrade('Offcut stock');
+      put('opt_offcuts_on', true); paint(); hide('offcuts-modal'); calculate();
+    };
+    show();
   }
   function redraw() { if (_lastSheets.length && document.getElementById('results').style.display !== 'none') renderResults(_lastSheets, _lastUnfitted || [], +document.getElementById('scale').value || 1); }
 
@@ -130,7 +156,7 @@
 
   // ── Line in the left panel ──
   function paint() {
-    var el = document.getElementById('offcut-count'); if (el) el.textContent = list.length ? list.length + ' saved piece' + (list.length > 1 ? 's' : '') + '. Used before full sheets.' : 'Save leftovers and use them first';
+    var el = document.getElementById('offcut-count'); if (el) el.textContent = list.length ? (picked().length === list.length ? list.length + ' saved piece' + (list.length > 1 ? 's' : '') + '. Used before full sheets.' : picked().length + ' of ' + list.length + ' saved pieces selected for RUN.') : 'Save leftovers and use them first';
     var t = document.getElementById('offcut-toggle'); if (t) t.checked = on() && hasFeature('offcuts');
     var m = document.getElementById('offcuts-modal'); if (m && m.style.display === 'flex' && !m.contains(document.activeElement)) render();
   }

@@ -6,14 +6,14 @@
 <title>Sheet Optimizer</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/app.css?v=7">
+<link rel="stylesheet" href="css/app.css?v=9">
 <!-- SheetJS loaded on demand for Excel import -->
 <!-- Supabase JS — for Google login -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <!-- Razorpay Checkout -->
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script src="js/site-config.js?v=7"></script>
-<script src="js/meta-pixel.js?v=7"></script>
+<script src="js/site-config.js?v=8"></script>
+<script src="js/meta-pixel.js?v=8"></script>
 </head>
 <body>
 <header>
@@ -28,6 +28,10 @@
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
       New Project
     </button>
+    <a class="hdr-btn hdr-btn-new" data-videos hidden href="videos.html" target="_blank" title="Watch how it works">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+      Tutorial Videos
+    </a>
   </div>
   <div style="display:flex;align-items:center;gap:8px" class="hdr-right">
     <!-- Auth buttons -->
@@ -63,6 +67,7 @@
     <button class="mob-nav-item" onclick="openPriceBook();toggleMobNav()">📖 Price Book</button>
     <button class="mob-nav-item" onclick="openProfile();toggleMobNav()">👤 My Profile</button>
     <button class="mob-nav-item" onclick="newProject();toggleMobNav()">➕ New Project</button>
+    <a class="mob-nav-item" data-videos hidden href="videos.html" target="_blank" onclick="toggleMobNav()">▶️ Tutorial Videos</a>
         <button class="mob-nav-item" onclick="openFAQ();toggleMobNav()">❓ FAQs</button>
     <div style="height:1px;background:rgba(255,255,255,.1);margin:8px 0"></div>
     <button class="mob-nav-item" id="mob-signin-btn" onclick="signInGoogle();toggleMobNav()" style="display:none">🔐 Sign In</button>
@@ -713,26 +718,26 @@
   </div>
 </div>
 
-<script src="js/eband.js?v=7"></script>
-<script src="js/eband-deduct.js?v=7"></script>
-<script src="js/app-auth.js?v=7"></script>
-<script src="js/welcome-form.js?v=7"></script>
-<script src="js/app-data.js?v=7"></script>
-<script src="js/app-premium.js?v=7"></script>
-<script src="js/app-features.js?v=7"></script>
-<script src="js/app-engine.js?v=7"></script>
-<script src="js/app-projects-sync.js?v=7"></script>
-<script src="js/app-render.js?v=7"></script>
-<script src="js/app-print.js?v=7"></script>
-<script src="js/app-review.js?v=7"></script>
-<script src="js/app-extras.js?v=7"></script>
-<script src="js/units.js?v=7"></script>
-<script src="js/faq.js?v=7"></script>
-<script src="js/layout-geom.js?v=7"></script>
-<script src="js/layout-edit.js?v=7"></script>
-<script src="js/offcuts.js?v=7"></script>
-<script src="js/photo-list.js?v=7"></script>
-<script src="js/app-entry.js?v=7"></script>
+<script src="js/eband.js?v=8"></script>
+<script src="js/eband-deduct.js?v=8"></script>
+<script src="js/app-auth.js?v=8"></script>
+<script src="js/welcome-form.js?v=8"></script>
+<script src="js/app-data.js?v=8"></script>
+<script src="js/app-premium.js?v=8"></script>
+<script src="js/app-features.js?v=8"></script>
+<script src="js/app-engine.js?v=8"></script>
+<script src="js/app-projects-sync.js?v=8"></script>
+<script src="js/app-render.js?v=8"></script>
+<script src="js/app-print.js?v=8"></script>
+<script src="js/app-review.js?v=8"></script>
+<script src="js/app-extras.js?v=8"></script>
+<script src="js/units.js?v=8"></script>
+<script src="js/faq.js?v=8"></script>
+<script src="js/layout-geom.js?v=8"></script>
+<script src="js/layout-edit.js?v=8"></script>
+<script src="js/offcuts.js?v=8"></script>
+<script src="js/photo-list.js?v=9"></script>
+<script src="js/app-entry.js?v=8"></script>
 <!-- Pricing / Upgrade Modal -->
 <div class="upgrade-overlay" id="pricing-modal" style="display:none" onclick="if(event.target===this)closePricing()">
   <div class="upgrade-box pm-box">

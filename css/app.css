@@ -445,6 +445,8 @@ table.cuts-table{width:100%;border-collapse:collapse;font-family:var(--mono);fon
 }
 .hdr-btn-new:hover{background:rgba(255,138,43,.25)!important;color:var(--sl-yellow)!important}
 
+a.hdr-btn,a.mob-nav-item{text-decoration:none;white-space:nowrap}
+
 /* Save project button */
 .save-proj-btn{
   width:100%;padding:7px;font-family:var(--sans);font-size:12px;font-weight:700;
@@ -971,6 +973,9 @@ table.cut-seq-table{width:100%;border-collapse:collapse;font-family:var(--mono);
 .so-list{max-height:44vh;overflow:auto;border-bottom:1px solid var(--sl-border)}
 .so-mat{font-size:12px;font-weight:700;margin:12px 0 2px;color:#0F2742}
 .so-item{display:flex;align-items:center;gap:10px;padding:7px 2px;border-top:1px solid var(--sl-border);font-size:13px}.so-item b{white-space:nowrap}.so-item span{flex:1;color:var(--sl-text2);font-size:12px}label.so-item{cursor:pointer}.so-item input{width:17px;height:17px;margin:0}
+.so-pick{display:flex;align-items:center;gap:10px;cursor:pointer}.so-item .so-pick{flex:1;min-width:0}.so-pick input,.so-all input{width:17px;height:17px;margin:0;flex:none;accent-color:#FF8A2B}.so-mat.so-pick{background:#EEF3F8;padding:7px 2px;margin-bottom:0}
+.so-all{display:flex;align-items:center;gap:10px;font-size:13px;padding:0 2px;cursor:pointer}.so-skip b{font-weight:400;color:var(--sl-text2)}
+.so-use{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
 .so-empty{font-size:13px;color:var(--sl-text2);padding:14px 0;margin:0}
 .so-err{background:#FDECEC;color:#8E1B1B;border-radius:5px;padding:9px 12px;font-size:13px;margin:8px 0}
 .so-wait{text-align:center}.so-wait img{max-width:100%;max-height:50vh;border-radius:5px}

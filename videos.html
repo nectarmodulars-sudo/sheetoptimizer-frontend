@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tutorial videos: Sheet Optimizer</title><meta name="description" content="Short videos that show how to use Sheet Optimizer."><link rel="icon" href="img/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><script src="js/site-config.js?v=8"></script>
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1A1F24}header{background:#0F2742;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}header a{color:#fff;font-weight:700;text-decoration:none;display:flex;gap:10px;align-items:center}header .go{background:#FF8A2B;color:#0F2742;padding:8px 14px;border-radius:6px;font-size:14px}
+main{max-width:1140px;margin:auto;padding:28px 24px 64px}h1{font-size:28px;margin:0 0 20px}h2{font-size:20px;margin:0 0 14px}#full{max-width:520px}#line{border:0;border-top:1px solid #D4DAE0;margin:28px 0}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:26px 22px}
+.v{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font:600 16px/1.4 system-ui,sans-serif;color:#0F2742;cursor:pointer}.v i{display:block;position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0F2742;margin-bottom:8px}.v img{width:100%;height:100%;object-fit:cover;display:block}.v svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px}.v:hover span{text-decoration:underline}
+:focus-visible{outline:3px solid #FF8A2B;outline-offset:3px}#msg{color:#58606A}
+dialog{border:0;padding:0;background:none;width:min(1100px,94vw,calc((100vh - 110px)*16/9));max-width:none;color:#fff}dialog::backdrop{background:rgba(8,16,28,.88)}.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:4px 0 10px;font-weight:600}.bar button{flex:none;font:600 15px system-ui,sans-serif;padding:9px 14px;border:0;border-radius:6px;background:#fff;color:#0F2742;cursor:pointer}#box{aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}#box iframe{width:100%;height:100%;border:0;display:block}</style></head><body>
+<header><a href="/?home"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 4h33v24H4zM4 32h15v28H4zM23 32h37v12H23zM23 48h22v12H23z" fill="#fff"/><path d="M41 4h19v24H41zM49 48h11v12H49z" fill="#FF8A2B"/></svg><span data-site="name">Sheet Optimizer</span></a><a class="go" href="/app.html">Open the app</a></header>
+<main><h1>Tutorial videos</h1><p id="msg" role="status">Loading…</p>
+<section id="s1" hidden><h2>Full tutorial</h2><div id="full"></div></section><hr id="line" hidden><section id="s2" hidden><h2>Short videos</h2><div id="list"></div></section></main>
+<dialog id="play" aria-labelledby="ttl"><div class="bar"><span id="ttl"></span><button id="close">✕ Close</button></div><div id="box"></div></dialog>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, d = $('play');
+  function card(v) {
+    var b = document.createElement('button'); b.className = 'v';
+    b.innerHTML = '<i><img alt="" loading="lazy"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="#FF8A2B"/><path d="M21 16l18 11-18 11z" fill="#0F2742"/></svg></i><span></span>';
+    b.querySelector('img').src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; b.querySelector('span').textContent = v.title;
+    b.onclick = function () { open(v); }; return b;
+  }
+  function open(v) {
+    $('ttl').textContent = v.title;
+    var f = document.createElement('iframe'); f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';            // YouTube refuses to play without it
+    f.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&playsinline=1';
+    $('box').replaceChildren(f); d.showModal(); history.pushState({ video: 1 }, '');
+  }
+  // Removing the player stops the sound. The phone's Back button closes the video, not the page.
+  d.addEventListener('close', function () { $('box').replaceChildren(); if (history.state && history.state.video) history.back(); });
+  window.addEventListener('popstate', function () { if (d.open) d.close(); });
+  $('close').onclick = function () { d.close(); };
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  fetch(SITE.api + '/settings').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    var v = (j.settings || {}).videos || {}, ok = function (x) { return x && /^[\w-]{11}$/.test(x.id); }, full = ok(v.full) ? v.full : null, list = (v.list || []).filter(ok);
+    if (full) { $('full').append(card(full)); $('s1').hidden = false; }
+    list.forEach(function (x) { $('list').append(card(x)); }); $('s2').hidden = !list.length; $('line').hidden = !(full && list.length);
+    if (full || list.length) $('msg').hidden = true; else $('msg').textContent = 'Videos are coming soon.';
+  }).catch(function () { $('msg').textContent = 'The videos could not be loaded. Please refresh the page.'; });
+})();
+</script></body></html>

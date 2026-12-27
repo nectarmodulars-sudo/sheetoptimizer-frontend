@@ -173,6 +173,7 @@ function doPrint(){
       + '.page{background:#fff;width:210mm;min-height:297mm;box-sizing:border-box;padding:10mm;box-shadow:0 2px 12px rgba(0,0,0,.15)}'
       + '@media print{body{background:#fff}.toolbar{display:none}.pages{padding:0;gap:0}.page{box-shadow:none;width:auto;min-height:auto;padding:0;page-break-after:always}.page:last-child{page-break-after:auto}}'
       + '.sheet-block{margin:0;padding:0;background:#fff}'
+      + '.no-print{display:none!important}'
       + '.print-custom-header{display:block}'
       + '.sheet-header{display:flex;align-items:center;gap:6pt;padding:2pt 0;border-bottom:1pt solid #999;margin-bottom:2pt}'
       + '.sh-name{font-size:11pt;font-weight:700}'
