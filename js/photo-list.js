@@ -7,7 +7,7 @@
   fetch(API_URL + '/settings').then(function (r) { return r.json(); }).then(function (j) {
     window.PHOTO_READY = !!(j.settings && j.settings.photoList);
     var b = document.getElementById('photo-btn'); if (b) b.hidden = !window.PHOTO_READY;
-    var v = (j.settings && j.settings.videos) || {}, has = !!(v.full || (v.list || []).length);      // Tutorial Videos: hidden until /admin has one
+    var v = (j.settings && j.settings.videos) || {}, has = !!(v.full || (v.list || []).length);      // Tutorial videos: always shown (the backend can be slow to wake up), hidden only when /admin has none
     document.querySelectorAll('[data-videos]').forEach(function (a) { a.hidden = !has; });
     if (typeof updateUpgradeBtn === 'function') updateUpgradeBtn();
   }).catch(function () {});

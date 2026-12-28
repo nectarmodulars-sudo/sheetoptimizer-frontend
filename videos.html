@@ -29,11 +29,28 @@ dialog{border:0;padding:0;background:none;width:min(1100px,94vw,calc((100vh - 11
   window.addEventListener('popstate', function () { if (d.open) d.close(); });
   $('close').onclick = function () { d.close(); };
   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-  fetch(SITE.api + '/settings').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
-    var v = (j.settings || {}).videos || {}, ok = function (x) { return x && /^[\w-]{11}$/.test(x.id); }, full = ok(v.full) ? v.full : null, list = (v.list || []).filter(ok);
-    if (full) { $('full').append(card(full)); $('s1').hidden = false; }
-    list.forEach(function (x) { $('list').append(card(x)); }); $('s2').hidden = !list.length; $('line').hidden = !(full && list.length);
-    if (full || list.length) $('msg').hidden = true; else $('msg').textContent = 'Videos are coming soon.';
-  }).catch(function () { $('msg').textContent = 'The videos could not be loaded. Please refresh the page.'; });
+  function show(v) {
+    var ok = function (x) { return x && /^[\w-]{11}$/.test(x.id); }, full = ok(v.full) ? v.full : null, list = (v.list || []).filter(ok);
+    $('full').replaceChildren(); if (full) $('full').append(card(full)); $('s1').hidden = !full;
+    $('list').replaceChildren.apply($('list'), list.map(card)); $('s2').hidden = !list.length; $('line').hidden = !(full && list.length);
+    $('msg').hidden = !!(full || list.length); $('msg').textContent = 'Videos are coming soon.';
+  }
+  // The last list is kept in this browser, so the page is instant even while the backend wakes up.
+  var KEY = 'opt_videos', old = null, seen = '';
+  try { seen = localStorage.getItem(KEY) || ''; old = JSON.parse(seen); } catch (e) {}
+  if (old) show(old);
+  var slow = setTimeout(function () { $('msg').textContent = 'Still loading. The first time can take up to a minute.'; }, 4000);
+  function load(left) {
+    fetch(SITE.api + '/settings').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      clearTimeout(slow);
+      var v = (j.settings || {}).videos || {}, now = JSON.stringify(v);
+      if (now !== seen) show(v);
+      try { localStorage.setItem(KEY, now); } catch (e) {}
+    }).catch(function () {
+      if (left) return setTimeout(load, 5000, left - 1);
+      clearTimeout(slow); if (!old) $('msg').textContent = 'The videos could not be loaded. Please refresh the page.';
+    });
+  }
+  load(8);
 })();
 </script></body></html>

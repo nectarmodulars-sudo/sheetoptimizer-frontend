@@ -28,7 +28,7 @@
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
       New project
     </button>
-    <a class="hdr-btn hdr-btn-new" data-videos hidden href="videos.html" target="_blank" title="Watch how it works">
+    <a class="hdr-btn hdr-btn-new" data-videos href="videos.html" target="_blank" title="Watch how it works">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
       Tutorial videos
     </a>
@@ -67,7 +67,7 @@
     <button class="mob-nav-item" onclick="openPriceBook();toggleMobNav()">📖 Price Book</button>
     <button class="mob-nav-item" onclick="openProfile();toggleMobNav()">👤 My Profile</button>
     <button class="mob-nav-item" onclick="newProject();toggleMobNav()">➕ New Project</button>
-    <a class="mob-nav-item" data-videos hidden href="videos.html" target="_blank" onclick="toggleMobNav()">▶️ Tutorial Videos</a>
+    <a class="mob-nav-item" data-videos href="videos.html" target="_blank" onclick="toggleMobNav()">▶️ Tutorial Videos</a>
         <button class="mob-nav-item" onclick="openFAQ();toggleMobNav()">❓ FAQs</button>
     <div style="height:1px;background:rgba(255,255,255,.1);margin:8px 0"></div>
     <button class="mob-nav-item" id="mob-signin-btn" onclick="signInGoogle();toggleMobNav()" style="display:none">🔐 Sign In</button>
@@ -736,7 +736,7 @@
 <script src="js/layout-geom.js?v=8"></script>
 <script src="js/layout-edit.js?v=8"></script>
 <script src="js/offcuts.js?v=8"></script>
-<script src="js/photo-list.js?v=9"></script>
+<script src="js/photo-list.js?v=10"></script>
 <script src="js/app-entry.js?v=8"></script>
 <!-- Pricing / Upgrade Modal -->
 <div class="upgrade-overlay" id="pricing-modal" style="display:none" onclick="if(event.target===this)closePricing()">
