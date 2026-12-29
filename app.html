@@ -309,7 +309,7 @@
       <div><div class="print-opt-label">Label sheet</div>
            <div style="font-size:10px;color:var(--sl-muted);margin-top:2px">Compatible with NovaJet MPL stickers</div></div>
       <div style="display:flex;gap:8px;align-items:center">
-        <select id="lbl-format" style="background:var(--sl-bg2);border:1px solid var(--sl-border2);color:var(--sl-text);border-radius:4px;padding:5px 8px;font-size:12px;min-width:230px">
+        <select id="lbl-format" onchange="_lblBandSync()" style="background:var(--sl-bg2);border:1px solid var(--sl-border2);color:var(--sl-text);border-radius:4px;padding:5px 8px;font-size:12px;min-width:230px">
           <option value="06L">06L — 99 × 93 mm (6 per sheet)</option>
           <option value="08L">08L — 100 × 72 mm (8 per sheet)</option>
           <option value="08LA" selected>08LA — 90 × 55 mm (8 per sheet)</option>
@@ -407,6 +407,7 @@
       <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;color:var(--sl-text)"><input type="checkbox" id="lbl-room" checked> Room</label>
       <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;color:var(--sl-text)"><input type="checkbox" id="lbl-item" checked> Item</label>
       <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;color:var(--sl-text)"><input type="checkbox" id="lbl-unit"> Unit</label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;color:var(--sl-text)"><input type="checkbox" id="lbl-band" checked> Edge band diagram</label>
     </div>
 
     <div class="modal-divider"></div>
@@ -730,7 +731,7 @@
 <script src="js/app-render.js?v=8"></script>
 <script src="js/app-print.js?v=8"></script>
 <script src="js/app-review.js?v=8"></script>
-<script src="js/app-extras.js?v=8"></script>
+<script src="js/app-extras.js?v=9"></script>
 <script src="js/units.js?v=8"></script>
 <script src="js/faq.js?v=8"></script>
 <script src="js/layout-geom.js?v=8"></script>

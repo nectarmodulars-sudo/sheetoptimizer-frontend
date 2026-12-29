@@ -136,6 +136,7 @@ function openLabelExport(){
   // Auto-fit checkbox (remembered)
   const af=document.getElementById('lbl-autofit');
   if(af){ try{ af.checked = localStorage.getItem('opt_lbl_autofit')==='1'; }catch(e){} _lblAutofitToggle(); }
+  _lblBandSync();
   document.getElementById('label-modal').style.display='flex';
 }
 // Auto-fit ON → font sliders disabled (text shrinks itself). OFF → sliders active.
@@ -148,6 +149,24 @@ function _lblAutofitToggle(){
     r.querySelectorAll('input').forEach(i=>i.disabled=on);
   });
 }
+// The edge band diagram needs a big sticker (06L, 08L, 08LA): on small ones the checkbox is grey and nothing is drawn.
+function _lblBandSync(){
+  const c=document.getElementById('lbl-band'); if(!c) return;
+  const F=NOVAJET_FORMATS[document.getElementById('lbl-format')?.value]; c.disabled=!F||F.h<55;
+  c.parentElement.style.opacity=c.disabled?'.45':''; c.parentElement.title=c.disabled?'Only for big stickers: 06L, 08L and 08LA':'';
+}
+// Panel in its real shape. Thick line = edge band with its thickness in mm, dotted line = none.
+function _lblBandSvg(w, h, b, mm){
+  const n=v=>+(+v||0).toFixed(2), L=n(b.l), R=n(b.r), T=n(b.t), B=n(b.b);
+  if(!(L||R||T||B)||!(w>0&&h>0)) return '';
+  const k=Math.min(60/w,66/h), a=Math.max(w*k,28), c=Math.max(h*k,28), x=(100-a)/2, y=(100-c)/2;
+  const ln=(v,x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" ${v?'stroke-width="5" stroke-linecap="square"':'stroke-width="1.2" stroke-dasharray="4 3"'}/>`;
+  const tx=(v,X,Y,an)=>`<text x="${X}" y="${Y}" text-anchor="${an}" font-size="12" font-weight="700" font-family="Arial">${v||'–'}</text>`;
+  return `<svg data-band viewBox="0 0 100 100" style="width:${mm}mm;height:${mm}mm;flex:none;display:block" role="img" aria-label="Edge band in mm: left ${L}, right ${R}, top ${T}, bottom ${B}">`+
+    `<rect x="${x}" y="${y}" width="${a}" height="${c}" fill="none"/>`+ln(L,x,y,x,y+c)+ln(R,x+a,y,x+a,y+c)+ln(T,x,y,x+a,y)+ln(B,x,y+c,x+a,y+c)+
+    tx(L,x-5,54,'end')+tx(R,x+a+5,54,'start')+tx(T,50,y-5,'middle')+tx(B,50,y+c+14,'middle')+
+    `<text x="50" y="53" text-anchor="middle" font-size="8" font-weight="700" font-family="Arial">mm</text></svg>`;
+}
 function closeLabelExport(){document.getElementById('label-modal').style.display='none';}
 // Detailed layout needs a big sticker: move off the small sheets (12L and up hold it all).
 function _lblLayoutChange(){
@@ -155,6 +174,7 @@ function _lblLayoutChange(){
   try{ localStorage.setItem('opt_lbl_layout', lay); }catch(e){}
   const fmt=document.getElementById('lbl-format');
   if(lay==='detailed' && fmt && ['08LA','21L','24L','30L','48L'].includes(fmt.value)) fmt.value='08L';
+  _lblBandSync();
 }
 
 // ══ NovaJet MPL label sheet geometry (official TechNova spec, A4 210×297mm) ══
@@ -198,6 +218,7 @@ async function doExportLabels(){
   const showCompany = document.getElementById('lbl-company')?.checked !== false;
   const showRoom    = document.getElementById('lbl-room')?.checked !== false;
   const showItem    = document.getElementById('lbl-item')?.checked !== false;
+  const showBand    = F.h>=55 && document.getElementById('lbl-band')?.checked !== false;
   const showUnit    = !!document.getElementById('lbl-unit')?.checked;
   const company  = (document.getElementById('lbl-company-name')?.value.trim()) || '';
   try{ if(company) localStorage.setItem('opt_lbl_company', company); }catch(e){}
@@ -242,6 +263,7 @@ async function doExportLabels(){
         item:     panelMatch ? (panelMatch.item || '') : '',
         unit:     panelMatch ? (panelMatch.unit || '') : '',
         piece:    p.piece.instance || 1,
+        band:     showBand && panelMatch && panelMatch.band ? _lblBandSvg(+panelMatch.l, +panelMatch.w, panelMatch.band, F.h>=90?36:F.h>=70?30:22) : '',
       });
     });
   });
@@ -267,6 +289,9 @@ async function doExportLabels(){
   const f = n => Math.max(4, +(+n).toFixed(1));
   const padMm = F.h >= 44 ? 3 : (F.h >= 30 ? 2 : 1.2);
 
+
+  // Text on the left, edge band diagram on the right
+  const beside = (text, svg) => svg ? `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:2mm;margin-top:0.8mm"><div style="flex:1;min-width:0;overflow:hidden">${text}</div>${svg}</div>` : text;
 
   let pages='';
   for(let i=0;i<stickers.length;i+=perPage){
@@ -296,14 +321,16 @@ async function doExportLabels(){
           h+= showMat ? `<div style="font-size:${f(fsMat)}px;font-weight:700;color:#000;background:#eee;border-radius:3mm;padding:0.3mm 2mm;max-width:55%;${one}">${esc(s.material)}</div>` : '';
           h+=`</div>`;
         }
+        const head=h; h='';
         const ri=[showRoom&&s.room, showItem&&s.item].filter(Boolean).join(' — ');
         // big stickers: room — item may wrap to 2 lines; small ones stay on 1 line with …
-        const riWrap = F.h >= 60 ? 'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;' : one;
-        if(ri) h+=`<div data-pri="3" ${F.h>=60?'data-clamp="1" ':''}style="font-size:${f(fs*1.05)}px;font-weight:800;color:#000;text-transform:uppercase;line-height:1.2;margin-top:0.6mm;${riWrap}">${esc(ri)}</div>`;
+        const wrap2 = F.h >= 60 || !!s.band, riWrap = wrap2 ? 'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;' : one;
+        if(ri) h+=`<div data-pri="3" ${wrap2?'data-clamp="1" ':''}style="font-size:${f(fs*1.05)}px;font-weight:800;color:#000;text-transform:uppercase;line-height:1.2;margin-top:0.6mm;${riWrap}">${esc(ri)}</div>`;
         if(showUnit&&s.unit) h+=`<div data-pri="7" style="font-size:${f(fs*0.85)}px;color:#444;line-height:1.2;${one}">Unit: ${esc(s.unit)}</div>`;
         if(showSize) h+=`<div style="font-size:${f(fsDim)}px;font-weight:700;color:#000;line-height:1.2;margin-top:0.8mm">${esc(s.size)} <span style="font-size:${f(fsDim*0.7)}px;font-weight:600">${_xsuf()}</span></div>`;
         if(showComponent&&s.component) h+=`<div data-pri="1" style="font-size:${f(fsRemark)}px;color:#000;line-height:1.25;${one}">${esc(s.component)}</div>`;
         if(showRemark&&s.remark) h+=`<div data-pri="5" style="font-size:${f(fsRemark*0.85)}px;color:#333;line-height:1.25;${one}">${esc(s.remark)}</div>`;
+        h=head+beside(h,s.band);
         const fl = showCust&&customer ? `Project: ${esc(customer)}` : '', fr = showSheet ? esc(s.sheet) : '';
         if(fl||fr) h+=`<div data-pri="4" style="margin-top:auto;padding-top:0.8mm;border-top:0.2mm solid #bbb;display:flex;justify-content:space-between;gap:2mm;font-size:${f(fs*0.85)}px;color:#000;line-height:1.15;white-space:nowrap"><span style="overflow:hidden;text-overflow:ellipsis">${fl}</span><span>${fr}</span></div>`;
         const dbox = box.replace('justify-content:center;','');
@@ -318,6 +345,7 @@ async function doExportLabels(){
       html+=`</div>`;
 
       // Row 2: Size (W × H)
+      const head=html; html='';
       if(showSize) html+=`<div style="font-size:${f(fsDim)}px;font-weight:700;color:#000;font-family:monospace;line-height:1.2;margin-top:1mm">${esc(s.size)} <span style="font-size:${f(fsDim*0.6)}px;font-weight:400;color:#444">${_xsuf()}</span></div>`;
 
       // Row 2b: Component
@@ -326,6 +354,8 @@ async function doExportLabels(){
 
       // Row 3: Remark
       if(showRemark&&s.remark) html+=`<div style="font-size:${f(fsRemark)}px;font-weight:700;color:#000;line-height:1.2;margin-top:0.8mm;overflow:hidden">${esc(s.remark)}</div>`;
+
+      html=head+beside(html,s.band);
 
       // Bottom: Sheet + Customer
       if(showSheet || (showCust&&customer)){
