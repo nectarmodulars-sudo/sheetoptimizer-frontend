@@ -36,7 +36,7 @@ function openReview() {
 
     if (!w || isNaN(w) || w <= 0) errors.push({ row, msg: `Width is missing or zero` });
     if (!h || isNaN(h) || h <= 0) errors.push({ row, msg: `Height is missing or zero` });
-    if (!qty || isNaN(qty)) errors.push({ row, msg: `Quantity is missing` });
+    if (isNaN(qty)) errors.push({ row, msg: `Quantity is missing` });
     if (qty === 0) errors.push({ row, msg: `Quantity is 0` });
 
     if (w > 0 && w < 40) warnings.push({ row, msg: `Width is ${w}mm — very small panel` });
@@ -91,7 +91,7 @@ function openReview() {
   // ── Stock checks ──
   stockRows.forEach((s, i) => {
     const row = `S${i + 1}`;
-    if (!s.qty || parseInt(s.qty) === 0) errors.push({ row, msg: `Stock sheet quantity is 0` });
+    // Blank or 0 quantity means unlimited sheets, so it is not an error
     if (!s.l || s.l <= 0) errors.push({ row, msg: `Stock sheet width is missing` });
     if (!s.w || s.w <= 0) errors.push({ row, msg: `Stock sheet height is missing` });
   });
@@ -166,7 +166,7 @@ function showReviewModal(errors, warnings) {
 
       <div style="padding:0 24px 16px;flex-shrink:0">
         <div style="display:flex;justify-content:flex-end;gap:8px">
-          <button class="btn btn-ghost" onclick="closeReview()">Close</button>
+          <button class="btn" style="background:var(--sl-bg3);border:1px solid var(--sl-border2);color:var(--sl-text)" onclick="closeReview()">Close</button>
           ${!errors.length ? `<button class="btn btn-accent" onclick="closeReview();calculate()" style="font-weight:700">▶ Run Optimizer</button>` : ''}
         </div>
       </div>
@@ -205,7 +205,7 @@ function showReviewInfoModal() {
           <div>✓ Stock sheet issues</div>
         </div>
         <div style="margin-top:20px;display:flex;justify-content:flex-end;gap:8px">
-          <button class="btn btn-ghost" onclick="closeReview()">Close</button>
+          <button class="btn" style="background:var(--sl-bg3);border:1px solid var(--sl-border2);color:var(--sl-text)" onclick="closeReview()">Close</button>
           <button class="btn btn-accent" onclick="closeReview();showUpgrade('Review (Error Check)')" style="font-weight:700">⭐ Upgrade to Pro</button>
         </div>
       </div>
