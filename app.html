@@ -6,7 +6,7 @@
 <title>Sheet Optimizer</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/app.css?v=10">
+<link rel="stylesheet" href="css/app.css?v=11">
 <!-- SheetJS loaded on demand for Excel import -->
 <!-- Supabase JS — for Google login -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -226,12 +226,12 @@
 <div class="modal-overlay" id="csv-modal" style="display:none" onclick="if(event.target===this)closeCSV()">
   <div class="modal">
     <div class="modal-title" id="csv-modal-title">Import from CSV</div>
-    <div class="modal-sub">Upload .csv/.tsv file or paste tab/comma separated text. First row treated as header and skipped automatically.</div>
-    <input type="file" class="modal-file-input" id="csv-file-input" accept=".csv,.txt,.tsv" onchange="loadCSVFile(event)">
+    <div class="modal-sub">Upload an Excel or CSV file, or paste tab/comma separated text. First row treated as header and skipped automatically.</div>
+    <input type="file" class="modal-file-input" id="csv-file-input" accept=".csv,.txt,.tsv,.xlsx,.xls" onchange="loadCSVFile(event)">
     <textarea id="csv-textarea" placeholder="Paste rows here..."></textarea>
     <div class="modal-hint" id="csv-hint"></div>
     <div class="modal-btns">
-      <button class="btn btn-ghost" onclick="downloadSampleCSV()" style="margin-right:auto">⬇ Sample CSV</button>
+      <button class="btn btn-ghost" onclick="downloadSampleCSV()" style="margin-right:auto">⬇ Sample file</button>
       <button class="btn btn-ghost" onclick="closeCSV()">Cancel</button>
       <button class="btn btn-accent" onclick="applyCSV()">Import</button>
     </div>
@@ -300,11 +300,19 @@
 
 <!-- Label Export Modal -->
 <div class="modal-overlay" id="label-modal" style="display:none" onclick="if(event.target===this)closeLabelExport()">
-  <div class="modal" style="width:500px">
+  <div class="modal lbl-m">
     <div class="modal-title">🏷 Export Panel Labels</div>
     <div class="modal-sub">Printable A4 stickers to paste on each cut panel.</div>
     <div class="modal-divider"></div>
 
+    <div class="lbl-g">
+    <div class="lbl-side">
+      <div class="lbl-pvh"><b>Live preview</b><span id="lbl-pv-size"></span></div>
+      <div class="lbl-pvb"><iframe id="lbl-pv" title="Sticker preview" tabindex="-1"></iframe></div>
+      <div class="lbl-pvn"><button class="btn btn-ghost" onclick="lblPreview(-1)" aria-label="Previous sticker">‹</button><span id="lbl-pv-n" aria-live="polite"></span><button class="btn btn-ghost" onclick="lblPreview(1)" aria-label="Next sticker">›</button></div>
+      <div id="lbl-pv-tip" style="display:none">Room and Item print only in the Detailed layout. <button onclick="lblUseDetailed()">Use Detailed</button></div>
+    </div>
+    <div class="lbl-opts">
     <div class="print-opt-row">
       <div><div class="print-opt-label">Label sheet</div>
            <div style="font-size:10px;color:var(--sl-muted);margin-top:2px">Compatible with NovaJet MPL stickers</div></div>
@@ -432,6 +440,7 @@
         style="background:var(--sl-bg2);border:1px solid var(--sl-border2);color:var(--sl-text);border-radius:4px;padding:5px 8px;font-size:12px;width:180px">
     </div>
 
+    </div></div>
     <div class="modal-btns">
       <button class="btn btn-ghost" onclick="closeLabelExport()">Cancel</button>
       <button class="btn btn-accent" onclick="doExportLabels()">Generate PDF</button>
@@ -723,7 +732,7 @@
 <script src="js/eband-deduct.js?v=8"></script>
 <script src="js/app-auth.js?v=8"></script>
 <script src="js/welcome-form.js?v=8"></script>
-<script src="js/app-data.js?v=8"></script>
+<script src="js/app-data.js?v=9"></script>
 <script src="js/app-premium.js?v=8"></script>
 <script src="js/app-features.js?v=8"></script>
 <script src="js/app-engine.js?v=8"></script>
@@ -731,7 +740,7 @@
 <script src="js/app-render.js?v=8"></script>
 <script src="js/app-print.js?v=8"></script>
 <script src="js/app-review.js?v=9"></script>
-<script src="js/app-extras.js?v=9"></script>
+<script src="js/app-extras.js?v=10"></script>
 <script src="js/units.js?v=8"></script>
 <script src="js/faq.js?v=8"></script>
 <script src="js/layout-geom.js?v=8"></script>

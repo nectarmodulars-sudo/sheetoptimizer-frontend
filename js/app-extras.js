@@ -132,12 +132,15 @@ function openLabelExport(){
   const coEl=document.getElementById('lbl-company-name');
   if(coEl && !coEl.value){ let v=''; try{ v=localStorage.getItem('opt_lbl_company')||''; }catch(e){} coEl.value = v || profile.biz || ''; }
   const lay=document.getElementById('lbl-layout');
-  if(lay){ try{ lay.value = localStorage.getItem('opt_lbl_layout')==='detailed' ? 'detailed' : 'compact'; }catch(e){} }
+  if(lay){ try{ const v=localStorage.getItem('opt_lbl_layout');
+    // First time: Detailed when the panels have a room or item, because Compact does not print them
+    lay.value = (v ? v==='detailed' : panelRows.some(p=>p.room||p.item)) ? 'detailed' : 'compact'; }catch(e){} }
   // Auto-fit checkbox (remembered)
   const af=document.getElementById('lbl-autofit');
   if(af){ try{ af.checked = localStorage.getItem('opt_lbl_autofit')==='1'; }catch(e){} _lblAutofitToggle(); }
   _lblBandSync();
   document.getElementById('label-modal').style.display='flex';
+  _lblPvI=0; lblPreview();
 }
 // Auto-fit ON → font sliders disabled (text shrinks itself). OFF → sliders active.
 function _lblAutofitToggle(){
@@ -190,7 +193,29 @@ const NOVAJET_FORMATS = {
   '48L':  { name:'48L',  w:48,   h:24,   top:5.0,  side:4.5,  vPitch:24.0, hPitch:51.0,  across:4, down:12 }
 };
 
-async function doExportLabels(){
+// Live sticker in the export window. It runs the same code as the PDF, so what shows here is what prints.
+let _lblPvI=0, _lblPvT=0;
+function lblPreview(step){
+  const fr=document.getElementById('lbl-pv'); if(!fr) return;
+  if(step) _lblPvI+=step;
+  const F=NOVAJET_FORMATS[document.getElementById('lbl-format').value], mm=96/25.4, W=F.w*mm, H=F.h*mm, box=fr.parentElement;
+  const k=Math.min(box.clientWidth/W, 1.15, (innerWidth<760?190:340)/H);
+  fr.style.width=W+'px'; fr.style.height=H+'px'; fr.style.transform='scale('+k+')';
+  fr.style.marginLeft=Math.max(0,(box.clientWidth-W*k)/2)+'px'; box.style.height=H*k+'px';
+  const n=doExportLabels(fr)||0;
+  document.getElementById('lbl-pv-n').textContent = n ? 'Sticker '+(_lblPvI+1)+' of '+n : 'No stickers';
+  document.getElementById('lbl-pv-size').textContent = F.w+' × '+F.h+' mm';
+  const ri=panelRows.some(p=>p.room||p.item), compact=document.getElementById('lbl-layout').value!=='detailed';
+  document.getElementById('lbl-pv-tip').style.display = ri&&compact ? '' : 'none';
+}
+function lblUseDetailed(){ document.getElementById('lbl-layout').value='detailed'; _lblLayoutChange(); lblPreview(); }
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{
+  if(e.target.closest&&e.target.closest('#label-modal')){ clearTimeout(_lblPvT); _lblPvT=setTimeout(lblPreview,60); }
+}));
+addEventListener('resize',()=>{ if(document.getElementById('label-modal')?.style.display==='flex') lblPreview(); });
+
+// pv = the preview frame: write one sticker there instead of the print page. Returns the number of stickers.
+function doExportLabels(pv){
   const fmtKey   = document.getElementById('lbl-format')?.value || '08LA';
   const F        = NOVAJET_FORMATS[fmtKey] || NOVAJET_FORMATS['08LA'];
   const perPage  = F.across * F.down;
@@ -221,7 +246,7 @@ async function doExportLabels(){
   const showBand    = F.h>=55 && document.getElementById('lbl-band')?.checked !== false;
   const showUnit    = !!document.getElementById('lbl-unit')?.checked;
   const company  = (document.getElementById('lbl-company-name')?.value.trim()) || '';
-  try{ if(company) localStorage.setItem('opt_lbl_company', company); }catch(e){}
+  if(!pv) try{ if(company) localStorage.setItem('opt_lbl_company', company); }catch(e){}
 
   // Build a global panel counter for Sr.No
   let globalIdx = 0;
@@ -268,9 +293,9 @@ async function doExportLabels(){
     });
   });
 
-  if(!stickers.length){alert('No panels to export.');return;}
+  if(!stickers.length){ if(pv) pv.contentWindow.document.body.innerHTML=''; else alert('No panels to export.'); return 0; }
 
-  const win=window.open('','_blank');
+  const win=pv?pv.contentWindow:window.open('','_blank');
   if(!win){alert('Allow pop-ups for this site to print the stickers.');return;}
   // Sort: material alphabetically, then Sr.No numerically
   stickers.sort((a,b)=>{
@@ -282,7 +307,9 @@ async function doExportLabels(){
     const [bb,bi] = parse(b.srNo);
     return ab!==bb ? ab-bb : ai-bi;
   });
-  closeLabelExport();
+  const total=stickers.length;
+  if(pv){ _lblPvI=(_lblPvI%total+total)%total; stickers.splice(0,total,stickers[_lblPvI]); }
+  else closeLabelExport();
 
   // Sliders set the exact px size — no auto-scaling, so what you set is what prints.
   // (Text is clipped by the label box if too large; reduce sliders or uncheck fields.)
@@ -300,8 +327,8 @@ async function doExportLabels(){
     const cells = batch.map((s, idx) => {
       const col = idx % F.across;
       const row = Math.floor(idx / F.across);
-      const x = (F.side + col * F.hPitch + offX).toFixed(2);
-      const y = (F.top  + row * F.vPitch + offY).toFixed(2);
+      const x = pv ? 0 : (F.side + col * F.hPitch + offX).toFixed(2);
+      const y = pv ? 0 : (F.top  + row * F.vPitch + offY).toFixed(2);
       const box = `position:absolute;left:${x}mm;top:${y}mm;width:${F.w}mm;height:${F.h}mm;` +
                   `box-sizing:border-box;padding:${padMm}mm;overflow:hidden;` +
                   `display:flex;flex-direction:column;` +
@@ -384,6 +411,7 @@ async function doExportLabels(){
       .no-print{display:none!important}
     }
     .no-print{display:flex;gap:10px;padding:12px 16px;background:#f5f5f5;border-bottom:1px solid #ddd;align-items:center;flex-wrap:wrap}
+    ${pv?'html,body{background:#fff;overflow:hidden}.no-print{display:none!important}.sheet{margin:0;box-shadow:none}':''}
   </style></head><body>
   <div class="no-print">
     <strong style="font-size:14px">Panel Labels — ${stickers.length} stickers · NovaJet ${F.name} (${F.w}×${F.h}mm)</strong>
@@ -433,6 +461,7 @@ async function doExportLabels(){
   })();
   </script>`:''}</body></html>`);
   win.document.close();
+  return total;
 }
 
 // ══ INNER LAMINATE ══

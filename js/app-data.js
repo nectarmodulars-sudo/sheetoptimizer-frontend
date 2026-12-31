@@ -223,8 +223,16 @@ const _num=v=>{const x=parseFloat(String(v).replace(/,/g,''));return isFinite(x)
 // Rows from Excel: Component, W, H, Qty, Material, Remark — or W, H, Qty, Material, Remark
 // when the first cell is a number. A header row (W not a number) is skipped.
 function pastePanels(rows){
-  let n=0; const hw=optDimOrder()==='hw';
-  batchPanels(()=>rows.forEach(c=>{
+  let n=0; const hw=optDimOrder()==='hw', hdr=mapHeader(rows[0]||[]);
+  batchPanels(()=>rows.forEach((c,ri)=>{
+    if(hdr&&!ri) return;
+    const m=hdr||sampleOrder(c);
+    if(m){                                   // copied from the sample file: columns by name
+      const g=k=>m[k]!=null?(c[m[k]]||''):'', W=_num(g('w')), H=_num(g('h')); if(!(W>0&&H>0)) return;
+      addPanel(g('remark'), d2mm(W), d2mm(H), Math.max(1,Math.round(_num(g('qty')))||1), g('material')||'Plywood', true, null, g('component'),
+        {l:_num(g('l'))||0,r:_num(g('r'))||0,t:_num(g('t'))||0,b:_num(g('b'))||0}, {room:g('room'),item:g('item'),unit:g('unit')});
+      n++; return;
+    }
     let comp='', i=0;
     if(isNaN(_num(c[0]))){comp=c[0]||'';i=1;}
     const a=_num(c[i]), b=_num(c[i+1]); if(isNaN(a)||isNaN(b)) return;
@@ -275,13 +283,13 @@ function renderStock(){
   </tr>`).join('')+`<tr class="xl-add"><td colspan="8"><button type="button" class="xl-add-btn" onclick="xlAddRow('stock-tbody',addStock,0)">Click to add a sheet — or paste rows from Excel (Ctrl+V)</button></td></tr>`;
 }
 
-// ══ CSV — Panels format: Sr.No, Component, W, H, QTY, Material, Remark, L, R, T, B ══
+// ══ CSV — Panels format: Sr.No, Component, W, H, QTY, Material, Remark, L, R, T, B, Room, Item ══
 const CSV_SAMPLES={
-  panels:`Sr. No.,Component,W,H,QTY,Material,Remark,L,R,T,B\n1,Top,1980,350,1,9172 SH,1980 GROVE,2,2,2,0\n2,Bottom,280,330,2,9172 SH,280 GROVE,2,2,0,0\n3,Shelf,394,287,4,9172 SH,394 GROVE,0,0,2,2\n4,Side,540,2370,2,SDL 1020 SHG,,2,2,2,2\n5,Back,130,470,3,SDL 1020 SHG,,0,0,0,0\n`,
+  panels:`Sr. No.,Component,W,H,QTY,Material,Remark,L,R,T,B,Room,Item\n1,Top,1980,350,1,9172 SH,1980 GROVE,2,2,2,0,Kitchen,Base unit\n2,Bottom,280,330,2,9172 SH,280 GROVE,2,2,0,0,Kitchen,Base unit\n3,Shelf,394,287,4,9172 SH,394 GROVE,0,0,2,2,Kitchen,Wall unit\n4,Side,540,2370,2,SDL 1020 SHG,,2,2,2,2,Bedroom,Wardrobe\n5,Back,130,470,3,SDL 1020 SHG,,0,0,0,0,Bedroom,Wardrobe\n`,
   stock:`W,H,QTY,Material,Label,Price\n1210,2430,100,DW,,1800\n1210,2430,100,MDF,,1200\n1210,2430,100,SDL 1020 SHG,,2100\n1210,2430,100,SDL 1020 SHG 18MM BOARD,,2500\n`
 };
 const CSV_HINTS={
-  panels:`Tab, comma or Excel file. Header row detected automatically.\nColumns: Sr. No.  Component  W  H  QTY  Material  Remark  L  R  T  B  Room  Item\n\nSr. No. is optional — auto-assigned if blank.\nComponent, Remark, Room, Item are optional — printed on stickers.\nL R T B = edge-band thickness (mm) per side. Optional; loads into the EBand modal.\n\nExample:\n1\tTop\t1980\t350\t1\t9172 SH\t1980 GROVE\t2\t2\t2\t0`,
+  panels:`Tab, comma or Excel file. Header row detected automatically.\nColumns: Sr. No.  Component  W  H  QTY  Material  Remark  L  R  T  B  Room  Item\n\nSr. No. is optional — auto-assigned if blank.\nComponent, Remark, Room, Item are optional — printed on stickers.\nL R T B = edge-band thickness (mm) per side. Optional; loads into the EBand modal.\n\nExample:\n1\tTop\t1980\t350\t1\t9172 SH\t1980 GROVE\t2\t2\t2\t0\tKitchen\tBase unit`,
   stock:`Tab or comma separated. First row (header) is skipped automatically.\nColumns: W  H  QTY  Material  Label  Price\n\nExample:\n1210\t2430\t100\tDW\t\t1800\n1210\t2430\t100\tMDF\t\t1200`
 };
 function openCSV(t){csvTarget=t;document.getElementById('csv-modal-title').textContent=t==='panels'?'Import Panels':'Import Stock Sheets';document.getElementById('csv-hint').textContent=CSV_HINTS[t];document.getElementById('csv-textarea').value='';document.getElementById('csv-file-input').value='';document.getElementById('csv-file-input').accept='.csv,.xlsx,.xls,.txt';document.getElementById('csv-modal').style.display='flex'}
@@ -345,6 +353,12 @@ function mapHeader(cols){
   return (map.w!=null && map.h!=null) ? map : null;
 }
 
+// Rows in the sample file's order but without its header row: Sr. No., Component, W, H, ...
+function sampleOrder(c){
+  return parseFloat(c[0])>0 && isNaN(parseFloat(c[1])) && parseFloat(c[2])>0 && parseFloat(c[3])>0
+    ? mapHeader(CSV_SAMPLES.panels.split('\n')[0].split(',')) : null;
+}
+
 function applyCSV(){
   const raw=document.getElementById('csv-textarea').value.trim();if(!raw){closeCSV();return}
   let imported=0,errors=0,autoSr=0;
@@ -382,9 +396,10 @@ function applyCSV(){
     // ── PANELS ──
     let srNo,component='',remark='',W,H,qty,mat,band={l:0,r:0,t:0,b:0},info=null;
 
-    if(hdr){
+    const map = hdr || sampleOrder(cols);
+    if(map){
       // Header-mapped columns (robust to new order + Component + LRTB).
-      const g = k => hdr[k]!=null ? (cols[hdr[k]]||'').trim() : '';
+      const g = k => map[k]!=null ? (cols[map[k]]||'').trim() : '';
       srNo      = g('srNo') || null;
       component = g('component');
       W         = parseFloat(g('w'));
@@ -447,17 +462,10 @@ function applyCSV(){
 function downloadSampleCSV(){
   if(csvTarget==='panels' && typeof XLSX !== 'undefined'){
     // Download as Excel for panels
-    const data=[
-      ['Sr. No.','Component','W','H','QTY','Material','Remark','L','R','T','B'],
-      [1,'Top',1980,350,1,'9172 SH','1980 GROVE',2,2,2,0],
-      [2,'Bottom',280,330,2,'9172 SH','280 GROVE',2,2,0,0],
-      [3,'Shelf',394,287,4,'9172 SH','394 GROVE',0,0,2,2],
-      [4,'Side',540,2370,2,'SDL 1020 SHG','',2,2,2,2],
-      [5,'Back',130,470,3,'SDL 1020 SHG','',0,0,0,0],
-    ];
+    const data=CSV_SAMPLES.panels.trim().split('\n').map((l,i)=>l.split(',').map((c,k)=>i&&c!==''&&!isNaN(c)?+c:c));
     const ws=XLSX.utils.aoa_to_sheet(data);
     const wb=XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb,'Panels',ws);
+    XLSX.utils.book_append_sheet(wb,ws,'Panels');
     XLSX.writeFile(wb,'sample_panels.xlsx');
   } else {
     const data=CSV_SAMPLES[csvTarget];
